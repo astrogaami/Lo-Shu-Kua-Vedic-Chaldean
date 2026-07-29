@@ -1,0 +1,795 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body,div,span,p,label,input,button,h1,h2,h3,textarea{font-family:'Inter',sans-serif;}
+.app{background:#F4EFE6;min-height:100vh;padding:1.5rem;font-size:13px;color:#0E0902;}
+.screen{display:none;max-width:700px;margin:0 auto;}.screen.on{display:block;}
+.home-hdr{text-align:center;margin-bottom:2rem;}
+.home-hdr h1{font-size:22px;font-weight:700;color:#0E0902;}
+.home-hdr p{font-size:12px;color:#6A5438;margin-top:4px;}
+.tc{background:#FFF;border:2px solid #1A1208;border-radius:12px;padding:1.1rem 1.25rem;cursor:pointer;display:flex;align-items:center;gap:14px;margin-bottom:10px;transition:background .1s;}
+.tc:hover{background:#EEE5D5;}
+.tc-icon{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:.9rem;border-bottom:2px solid #1A1208;}
+.back{width:30px;height:30px;border:1.5px solid #1A1208;border-radius:6px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:#1A1208;font-weight:700;}
+.sh-title{font-size:15px;font-weight:700;}
+.sh-sub{font-size:10px;color:#6A5438;margin-top:1px;}
+.fc{background:#FFF;border:2px solid #1A1208;border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
+.fb{margin-bottom:.9rem;}.fb:last-child{margin-bottom:0;}
+.fl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6A5438;display:block;margin-bottom:4px;}
+input.fi{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:8px 11px;border:1.5px solid #C0A870;border-radius:7px;background:#FDFAF4;color:#0E0902;outline:none;width:100%;}
+input.fi:focus{border-color:#1A1208;}
+input.fi::placeholder{color:#B0A080;font-weight:400;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.seg{display:flex;gap:5px;flex-wrap:wrap;}
+.sb{padding:6px 12px;border:1.5px solid #C0A870;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;background:#FDFAF4;color:#5A4228;transition:all .1s;}
+.sb.on{background:#1A1208;color:#F4EFE6;border-color:#1A1208;}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.1rem;}
+.btn{font-size:11px;font-weight:700;padding:9px 18px;border-radius:6px;cursor:pointer;border:none;text-transform:uppercase;letter-spacing:.5px;}
+.bp{background:#1A1208;color:#F4EFE6;}.bs{background:transparent;color:#5A4228;border:1.5px solid #C0A870;}.be{background:#0A3808;color:#D8F0C0;}.bc2{background:#082878;color:#E8F0FE;}
+.rc{background:#FFF;border:2px solid #1A1208;border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:.9rem;}
+.rtag{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#7A5C20;font-weight:700;margin-bottom:2px;}
+.rh{font-size:16px;font-weight:700;color:#0E0902;margin-bottom:.75rem;line-height:1.3;}
+.dc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:.75rem;}
+.dcb{background:#F4EFE6;border:1.5px solid #C0A870;border-radius:8px;padding:9px 4px;text-align:center;}
+.dcn{font-size:28px;font-weight:700;line-height:1;}
+.dcl{font-size:8px;text-transform:uppercase;letter-spacing:.8px;color:#7A5C20;font-weight:700;margin-top:2px;}
+.dcd{font-size:10px;color:#5A4228;margin-top:2px;line-height:1.3;}
+.go{display:flex;justify-content:center;margin:.5rem 0;overflow-x:auto;}
+.nr{display:flex;gap:5px;flex-wrap:wrap;}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;font-size:11px;font-weight:700;border:2px solid;}
+.nbp{background:#EDE0C0;color:#0E0902;border-color:#8A6830;}
+.nbm{background:#FEE0E0;color:#8A0808;border-color:#C04040;}
+.nbs{background:#E8F0FE;color:#082878;border-color:#2A60B0;}
+.mg{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;}
+.mc{border-radius:5px;padding:6px 2px;text-align:center;border:1.5px solid;}
+.mcn{font-size:15px;font-weight:700;line-height:1;}
+.mcl{font-size:7px;text-transform:uppercase;letter-spacing:.2px;margin-top:2px;font-weight:700;}
+.pw{background:#1A1208;border-color:#1A1208;}.pw .mcn,.pw .mcl{color:#F4EFE6;}
+.fr{background:#D8F0C0;border-color:#4A7818;}.fr .mcn{color:#0A2808;}.fr .mcl{color:#1A4008;}
+.nu{background:#ECEAE4;border-color:#9A8868;}.nu .mcn{color:#2A2018;}.nu .mcl{color:#4A3828;}
+.ca{background:#FEF0C0;border-color:#B89010;}.ca .mcn{color:#4A2808;}.ca .mcl{color:#6A3808;}
+.av{background:#FEE0E0;border-color:#B02828;}.av .mcn{color:#580808;}.av .mcl{color:#780808;}
+.sbw{background:#DDD8D0;border-radius:50px;height:6px;width:100%;margin:.4rem 0;}
+.sbf{height:6px;border-radius:50px;}
+.vb{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;}
+.days7-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:.5rem 0 .6rem;overflow-x:auto;}
+.d7c{border-radius:8px;padding:8px 3px;text-align:center;border:2px solid;cursor:pointer;transition:all .12s;position:relative;min-width:36px;}
+.d7c.active{outline:3px solid #1A1208;outline-offset:2px;}
+.d7c.today::after{content:'now';font-size:6px;font-weight:700;position:absolute;bottom:2px;left:50%;transform:translateX(-50%);letter-spacing:.3px;}
+.d7n{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;}
+.d7num{font-size:17px;font-weight:700;line-height:1;}
+.d7dot{width:6px;height:6px;border-radius:50%;margin:3px auto 2px;}
+.d7p{font-size:8px;font-weight:500;line-height:1.2;}
+.dex{padding:11px 13px;border-radius:8px;border:1.5px solid;margin-bottom:.4rem;}
+.ib{display:flex;flex-direction:column;gap:7px;}
+.ii{padding:9px 12px;border-left:4px solid;border-radius:0 6px 6px 0;}
+.is{border-left-color:#1A1208;background:#EDE8D8;}
+.ic{border-left-color:#B02828;background:#FEF0F0;}
+.ia{border-left-color:#2A6008;background:#E8F5D8;}
+.ii2{border-left-color:#0A3888;background:#E8F0FE;}
+.iw{border-left-color:#8A5808;background:#FEF8E8;}
+.il{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px;}
+.ils{color:#1A1208;}.ilc{color:#780808;}.ila{color:#1A4808;}.ili{color:#082878;}.ilw{color:#6A3808;}
+.it{font-size:12px;color:#0E0902;line-height:1.65;}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.pb2{background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;padding:9px;}
+.pln{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#1A1208;margin-bottom:2px;}
+.ps2{display:inline-block;font-size:8px;padding:2px 6px;border-radius:3px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+.pss{background:#1A1208;color:#F4EFE6;}.psm{background:#B89010;color:#FFF;}.psd{background:#7A6840;color:#FFF;}.psa{background:#B02828;color:#FFF;}
+.pt{font-size:10px;color:#2A1A08;margin-top:3px;line-height:1.5;}
+.ccs{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.cca{border-radius:7px;padding:9px 10px;border:1.5px solid;}
+.ccg{background:#E8F5D8;border-color:#4A7818;}.ccg .cch{color:#0A2808;}
+.ccr{background:#FEE8E8;border-color:#B02828;}.ccr .cch{color:#500808;}
+.cch{font-size:9px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.cct{font-size:11px;line-height:1.7;color:#0E0902;}
+.rh2{display:flex;align-items:center;gap:7px;margin:10px 0 5px;}
+.psq{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:2px solid;}
+.rcs{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.rcc{padding:7px 9px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:6px;}
+.rct{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#1A1208;margin-bottom:3px;}
+.ri{font-size:11px;color:#0E0902;line-height:1.6;padding-left:8px;position:relative;}
+.ri::before{content:'·';position:absolute;left:1px;color:#7A5C20;font-weight:700;}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:.5rem;}
+.dbox{padding:8px 9px;border-radius:7px;border:1.5px solid;}
+.dg{background:#E8F5D8;border-color:#4A7818;}.dg .dti{color:#0A3008;}
+.dr2{background:#FEE8E8;border-color:#B02828;}.dr2 .dti{color:#500808;}
+.dti{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px;}
+.ddi{font-size:12px;font-weight:700;margin-bottom:1px;}
+.dtx{font-size:10px;color:#3A2818;line-height:1.4;}
+.sig-area{border-top:2px solid #1A1208;padding-top:1.1rem;margin-top:.2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;}
+.cbig{text-align:center;border-radius:9px;padding:1.1rem;margin-bottom:.7rem;}
+.mar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.7rem 0;}
+.ma{border-radius:7px;padding:8px 5px;text-align:center;border:1.5px solid;}
+.masc{font-size:21px;font-weight:700;}
+.mal{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-top:2px;line-height:1.2;}
+.cr{margin-top:.7rem;padding:11px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:8px;}
+.tp{display:inline-block;font-size:9px;font-weight:700;padding:3px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.4px;margin-right:3px;margin-bottom:3px;border:1.5px solid;}
+.compound-badge{background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;padding:10px 12px;margin-top:6px;}
+.journey-pill{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;margin-bottom:8px;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-cycle{display:flex;align-items:stretch;gap:0;}
+.tl-bar{width:6px;flex-shrink:0;border-radius:3px;margin-right:14px;}
+.tl-content{flex:1;padding-bottom:16px;}
+.tl-year{font-size:10px;font-weight:700;color:#7A5C20;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.tl-title{font-size:13px;font-weight:700;color:#0E0902;margin-bottom:3px;}
+.tl-desc{font-size:12px;color:#3A2818;line-height:1.6;}
+.tl-active .tl-bar{background:#1A1208;}
+.tl-done .tl-bar{background:#C0A870;}
+.tl-future .tl-bar{background:#DDD8D0;}
+.lucky-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:.6rem;}
+.lucky-item{background:#F4EFE6;border:1.5px solid #C0A870;border-radius:8px;padding:10px;text-align:center;}
+.lucky-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7A5C20;margin-bottom:3px;}
+.lucky-value{font-size:12px;font-weight:600;color:#0E0902;line-height:1.4;}
+.phone-tail{margin-top:6px;padding:7px 10px;border-top:1px dashed #C0A870;font-size:11px;color:#3A2818;line-height:1.6;}
+.js-excellent{background:#D8F0C0;color:#0A2808;border:1.5px solid #4A7818;}
+.js-good{background:#E8F0FE;color:#082878;border:1.5px solid #2A60B0;}
+.js-moderate{background:#ECEAE4;color:#2A2018;border:1.5px solid #9A8868;}
+.js-difficult{background:#FEF0C0;color:#4A2808;border:1.5px solid #B89010;}
+.js-tough{background:#FEE0E0;color:#580808;border:1.5px solid #B02828;}
+/* timing dashboard */
+.timing-dash{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.6rem 0;}
+.td-box{border-radius:9px;padding:11px 8px;text-align:center;border:1.5px solid;}
+.td-num{font-size:28px;font-weight:700;line-height:1;}
+.td-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:3px;}
+.td-sub{font-size:10px;margin-top:2px;line-height:1.4;}
+.tip-box{border-radius:8px;padding:10px 13px;border:1.5px solid #1A1208;background:#EDE8D8;margin-top:.5rem;}
+.tip-today{font-size:11px;font-weight:700;color:#1A1208;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;}
+.tip-body{font-size:12px;color:#0E0902;line-height:1.65;}
+.copy-toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1208;color:#F4EFE6;font-size:12px;font-weight:600;padding:8px 20px;border-radius:50px;z-index:9999;}
+.copy-toast.show{display:block;}
+.exp-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:9000;align-items:center;justify-content:center;}
+.exp-overlay.show{display:flex;}
+.exp-box{background:#FFF;border:2px solid #1A1208;border-radius:12px;padding:1.5rem;max-width:360px;width:90%;text-align:center;}
+.disclaimer{font-size:10px;color:#8A7050;text-align:center;padding:1rem 0 .5rem;line-height:1.6;}
+@media print{.sh,.brow,.exp-overlay,.export-row,.copy-toast{display:none!important;}#screenHome,#screenChecker,#screenCompat{display:none!important;}.screen.on{display:block!important;}.app{padding:0;background:white;}.rc{break-inside:avoid;margin-bottom:.6rem;padding:.9rem;border:1px solid #888;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+
+<div class="copy-toast" id="copyToast">Copied to clipboard</div>
+
+<div class="exp-overlay" id="expOverlay">
+  <div class="exp-box">
+    <div style="font-size:26px;margin-bottom:.5rem;"><i class="ti ti-download" aria-hidden="true"></i></div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:.5rem;">Export Report</div>
+    <div style="font-size:12px;color:#6A5438;margin-bottom:1.25rem;line-height:1.6;">PDF captures the full styled report. PNG is a canvas render — good for sharing.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn bp" onclick="doPrint()">Save as PDF (recommended)</button>
+      <button class="btn be" onclick="doImgExport()">Download as PNG Image</button>
+      <button class="btn bs" onclick="closeExp()">Cancel</button>
+    </div>
+    <div id="expStatus" style="font-size:11px;color:#6A5438;margin-top:.75rem;min-height:16px;"></div>
+  </div>
+</div>
+
+<div class="app">
+
+<div class="screen on" id="screenHome">
+  <div class="home-hdr">
+    <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#7A5C20;font-weight:700;margin-bottom:6px;">✦ Lo Shu · Kua · Vedic · Chaldean ✦</div>
+    <h1>Numerology Suite Pro</h1>
+    <p>Three professional tools — accuracy-audited</p>
+  </div>
+  <div class="tc" onclick="nav('Report')">
+    <div class="tc-icon" style="background:#F4EFE6;border:2px solid #1A1208;"><i class="ti ti-user" aria-hidden="true" style="font-size:20px;color:#1A1208;"></i></div>
+    <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Personal Report</div><div style="font-size:11px;color:#6A5438;line-height:1.5;margin-top:2px;">Corrected Lo Shu · Birthday-adjusted Personal Year · Personal Month · Daily tip · Life Timeline · Journey · Export</div></div>
+    <span style="font-size:16px;color:#8A7050;">→</span>
+  </div>
+  <div class="tc" onclick="nav('Checker')">
+    <div class="tc-icon" style="background:#E8F5D8;border:2px solid #4A7818;"><i class="ti ti-search" aria-hidden="true" style="font-size:20px;color:#2A6008;"></i></div>
+    <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Number Checker</div><div style="font-size:11px;color:#6A5438;line-height:1.5;margin-top:2px;">Phone · flat · vehicle · date · business — compound + phone tail + name correction</div></div>
+    <span style="font-size:16px;color:#8A7050;">→</span>
+  </div>
+  <div class="tc" onclick="nav('Compat')">
+    <div class="tc-icon" style="background:#FEE8F0;border:2px solid #B02878;"><i class="ti ti-heart" aria-hidden="true" style="font-size:20px;color:#8A1050;"></i></div>
+    <div style="flex:1;"><div style="font-size:14px;font-weight:700;">A vs B Compatibility</div><div style="font-size:11px;color:#6A5438;line-height:1.5;margin-top:2px;">Full compatibility report — personality · life path · cross match · guidance</div></div>
+    <span style="font-size:16px;color:#8A7050;">→</span>
+  </div>
+</div>
+
+<div class="screen" id="screenReport">
+  <div class="sh"><button class="back" onclick="nav('Home')" aria-label="Back">←</button><div><div class="sh-title">Personal Report</div><div class="sh-sub">Lo Shu · Kua · Life Timeline · Journey · Lucky Guide · Export</div></div></div>
+  <div class="fc" id="rForm">
+    <div class="g2">
+      <div class="fb"><label class="fl">Full Name</label><input class="fi" id="rN" placeholder="As given at birth"/></div>
+      <div class="fb"><label class="fl">Date of Birth</label><input class="fi" id="rD" type="date"/></div>
+      <div class="fb"><label class="fl">Birth Place</label><input class="fi" id="rPl" placeholder="City, Country"/></div>
+      <div class="fb"><label class="fl">Birth Time</label><input class="fi" id="rT" type="time"/></div>
+      <div class="fb" style="grid-column:span 2;"><label class="fl">Focus Area</label><input class="fi" id="rF" placeholder="Career, wealth, relationships, health…"/></div>
+      <div class="fb" style="grid-column:span 2;"><label class="fl">Numbers to analyse (comma separated)</label><input class="fi" id="rNms" placeholder="9840123456,  Flat 402B,  MH01AB1234,  Radha Enterprises"/></div>
+    </div>
+    <div class="fb"><label class="fl">Gender (for Kua Number)</label><div class="seg" id="sgG"><button class="sb" onclick="pick('sgG',this,'G','M')">Male</button><button class="sb" onclick="pick('sgG',this,'G','F')">Female</button></div></div>
+    <div class="fb"><label class="fl">Born before sunrise?</label><div class="seg" id="sgSun"><button class="sb on" onclick="pick('sgSun',this,'SUNRISE','no')">No / Unknown</button><button class="sb" onclick="pick('sgSun',this,'SUNRISE','yes')">Yes — before sunrise</button></div><div style="font-size:10px;color:#8A7050;margin-top:4px;">If yes, entire birth date shifts to previous calendar day for all calculations.</div></div>
+    <div class="fb"><label class="fl">Astrologer</label><div class="g2" style="margin-bottom:7px;"><input class="fi" id="rAN" placeholder="Practitioner name"/><input class="fi" id="rAT" placeholder="Designation / title"/></div><div style="border:1.5px dashed #C0A870;border-radius:7px;padding:8px 10px;background:#FDFAF4;min-height:40px;font-size:16px;font-style:italic;color:#0E0902;cursor:text;" id="rSig" contenteditable="true" spellcheck="false">Signature…</div></div>
+    <div class="brow"><button class="btn bp" onclick="genReport()">✦ Generate Report</button><button class="btn bs" onclick="clearRForm()">Clear</button></div>
+  </div>
+  <div id="rOut" style="display:none;"></div>
+</div>
+
+<div class="screen" id="screenChecker">
+  <div class="sh"><button class="back" onclick="nav('Home')" aria-label="Back">←</button><div><div class="sh-title">Number Checker</div><div class="sh-sub">Compound · phone tail · name correction · alphanumeric</div></div></div>
+  <div class="fc">
+    <div class="fb"><label class="fl">Person's Date of Birth</label><div class="g2" style="align-items:end;"><input class="fi" id="chDob" type="date"/><button class="btn bs" onclick="chToday()" style="height:37px;">Use Today</button></div></div>
+    <div class="fb"><label class="fl">What to Check</label><input class="fi" id="chInp" placeholder="9840123456  ·  Flat 402B  ·  MH01AB1234  ·  Radha Enterprises"/></div>
+    <div class="fb"><label class="fl">Type</label><div class="seg" id="sgCT"><button class="sb on" onclick="pick('sgCT',this,'CT','phone')">Phone</button><button class="sb" onclick="pick('sgCT',this,'CT','flat')">Flat</button><button class="sb" onclick="pick('sgCT',this,'CT','vehicle')">Vehicle</button><button class="sb" onclick="pick('sgCT',this,'CT','bank')">Bank</button><button class="sb" onclick="pick('sgCT',this,'CT','date')">Date</button><button class="sb" onclick="pick('sgCT',this,'CT','biz')">Business</button></div></div>
+    <div class="brow"><button class="btn bp" onclick="runChecker()">Check Now</button><button class="btn bs" onclick="document.getElementById('chRes').innerHTML=''">Clear</button></div>
+  </div>
+  <div id="chRes"></div>
+</div>
+
+<div class="screen" id="screenCompat">
+  <div class="sh"><button class="back" onclick="nav('Home')" aria-label="Back">←</button><div><div class="sh-title">A vs B Compatibility</div><div class="sh-sub">Full numerological compatibility report</div></div></div>
+  <div class="fc">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7A5C20;margin-bottom:.6rem;">Person A</div>
+    <div class="g2 fb"><div><label class="fl">Name</label><input class="fi" id="cAN" placeholder="Name"/></div><div><label class="fl">Date of Birth</label><input class="fi" id="cAD" type="date"/></div></div>
+    <div style="border-top:1.5px dashed #C0A870;margin:.75rem 0;"></div>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#7A5C20;margin-bottom:.6rem;">Person B</div>
+    <div class="g2 fb"><div><label class="fl">Name</label><input class="fi" id="cBN" placeholder="Name"/></div><div><label class="fl">Date of Birth</label><input class="fi" id="cBD" type="date"/></div></div>
+    <div class="fb"><label class="fl">Relationship Type</label><div class="seg" id="sgR"><button class="sb on" onclick="pick('sgR',this,'REL','romantic')">Romantic</button><button class="sb" onclick="pick('sgR',this,'REL','business')">Business</button><button class="sb" onclick="pick('sgR',this,'REL','friendship')">Friendship</button><button class="sb" onclick="pick('sgR',this,'REL','family')">Family</button></div></div>
+    <div class="brow"><button class="btn bp" onclick="runCompat()">Check Compatibility</button><button class="btn bs" onclick="document.getElementById('cRes').innerHTML=''">Clear</button></div>
+  </div>
+  <div id="cRes"></div>
+</div>
+
+</div>
+
+<script>
+const CHAL={A:1,B:2,C:3,D:4,E:5,F:8,G:3,H:5,I:1,J:1,K:2,L:3,M:4,N:5,O:7,P:8,Q:1,R:2,S:3,T:4,U:6,V:6,W:6,X:5,Y:1,Z:7};
+const COMP={10:{n:'Wheel of Fortune',d:'A powerful number of rise and fall. Highly fortunate when aligned with purpose.'},11:{n:'A Clenched Fist',d:'Hidden dangers and potential opposition. Success requires extra caution.'},12:{n:'The Victim',d:'Sacrifice for others. Wisdom comes through serving larger causes.'},13:{n:'Change & Transition',d:'Not unlucky — transformation and building on new foundations.'},14:{n:'Movement & Challenge',d:'Gains and losses through change. Needs mental discipline.'},15:{n:'The Magician',d:'Exceptionally fortunate. Gifts of eloquence, influence, and magnetic charm.'},16:{n:'The Tower Struck',d:'Warnings about overconfidence. Hidden dangers in love or relationships.'},17:{n:'Star of the Magi',d:'Immortality and recognition. Legacy and lasting fame are indicated.'},18:{n:'Conflict & Contradiction',d:'Battles between material and spiritual. Success after struggle.'},19:{n:'Prince of Heaven',d:'Success, happiness, and fulfillment. One of the most fortunate numbers.'},20:{n:'The Awakening',d:'A spiritual call to higher purpose. Delays but eventual reward.'},21:{n:'Crown of the Magi',d:'Success and elevation. Ambitions fulfilled through personal effort.'},22:{n:'Submission & Caution',d:'Excellent potential undermined by indecision. Needs strong will.'},23:{n:'Royal Star of the Lion',d:'Assistance from powerful people. Protection and success in all undertakings.'},24:{n:'Love, Money & Creativity',d:'Fortunate number attracting assistance and beauty into life.'},25:{n:'Strength Through Experience',d:'Success through observation and learning. Not immediate but lasting.'},26:{n:'Warnings of Fate',d:'Caution. Partnerships and associations may bring heavy burdens.'},27:{n:'The Sceptre',d:'Authority and command. Rewards come through original thinking.'},28:{n:'A Promising Start',d:'Danger of losing what was gained. Caution in trust and partnerships.'},29:{n:'Uncertainties',d:'Trials through others\' treachery. Must develop independent strength.'},30:{n:'The Loner / Thinker',d:'Excellent for intellectual and creative pursuits. Success in solitude.'},31:{n:'The Hermit',d:'Isolation but great internal wisdom. Achievement through solitary effort.'},32:{n:'The Magical Helper',d:'Extremely fortunate. Magnetic personality draws success and allies.'},33:{n:'Decisive Thinker',d:'Elevated 6 energy. Responsibility and compassionate leadership.'},34:{n:'Wisdom Through Experience',d:'Strength and success through accumulated wisdom.'},35:{n:'Partnership Caution',d:'Caution regarding partnerships and potential losses.'},36:{n:'Authority & Command',d:'Authority and command through original thinking.'},37:{n:'Royal Marriage',d:'Personal friendship and love bless all endeavors. Very fortunate.'},38:{n:'Independence Required',d:'Trials through others require developing independent strength.'},39:{n:'Creative Achievement',d:'Success in creative and intellectual fields through focused effort.'},40:{n:'Wisdom in Focus',d:'Wisdom and achievement through focused, solitary effort.'},41:{n:'Magnetic Fortune',d:'Magnetic personality that draws fortune and powerful allies.'},42:{n:'Love & Assistance',d:'Love and creativity attract assistance and beauty.'},43:{n:'Revolution & Change',d:'Upheaval and change of environment. Transformation is the theme.'},44:{n:'Achievement of Goals',d:'Practical achievement and disciplined success in business.'},45:{n:'Wisdom in Caution',d:'Great wisdom but must guard against over-trust.'},46:{n:'Ambition & Leadership',d:'Strong leadership potential. Ambitions achieved through persistence.'},47:{n:'Creative Intelligence',d:'Highly creative mind. Success through originality and innovation.'},48:{n:'Diplomatic Success',d:'Achievement through tact and cooperation with others.'},49:{n:'Fulfillment',d:'A number of completion and humanitarian achievement.'},50:{n:'Universal Love',d:'Broad perspective and humanitarian work brings success and recognition.'}};
+const JOURNEY={
+  '1-1':{t:'Authority on Authority',s:'excellent',d:'Double Sun energy — commanding, self-reliant, born to lead. The challenge is learning humility.'},
+  '1-2':{t:'Leader needs a partner',s:'good',d:'Authority softened by empathy. Natural in public roles requiring both presence and sensitivity.'},
+  '1-3':{t:'Pioneer with a voice',s:'excellent',d:'Sun + Jupiter — expansion through communication. Highly favorable for educators, authors, public figures.'},
+  '1-4':{t:'Authority needs discipline',s:'moderate',d:'Sun + Rahu — ambition is there but the path is unstable. Build structure before reaching for power.'},
+  '1-5':{t:'Leader who moves fast',s:'good',d:'Sun + Mercury — quick mind, quick moves. Entrepreneurial energy. Must avoid impulsiveness.'},
+  '1-6':{t:'Leader who nurtures',s:'moderate',d:'Sun + Venus — mild tension between self-assertion and relationship needs. Balance ego with love.'},
+  '1-7':{t:'Lonely at the top',s:'difficult',d:'Sun + Ketu — spiritual power but internal isolation. Leadership is present but may feel disconnected.'},
+  '1-8':{t:'King vs Time',s:'tough',d:'Sun + Saturn — the hardest combination. Authority meets constant delays. Success comes late and through immense effort. Patience is the only remedy.'},
+  '1-9':{t:'Royal Success',s:'excellent',d:'Sun + Mars — the "Royal" combination. Born commander with courage to act. Highly favorable for leaders and entrepreneurs.'},
+  '2-1':{t:'Intuition leads the way',s:'good',d:'Moon + Sun — emotional intelligence opens doors that logic cannot. Creative and diplomatic leadership.'},
+  '2-2':{t:'The Ocean',s:'moderate',d:'Double Moon — deeply empathetic but prone to being overwhelmed. Emotional mastery is the life\'s work.'},
+  '2-3':{t:'Heart and wisdom',s:'excellent',d:'Moon + Jupiter — emotional wisdom and philosophical depth. Natural counselors, healers, and teachers.'},
+  '2-4':{t:'Sensitivity needs roots',s:'moderate',d:'Moon + Rahu — emotional depth destabilized by sudden changes. Build a stable home base first.'},
+  '2-5':{t:'Intuition in motion',s:'good',d:'Moon + Mercury — sharp intuition paired with quick communication. Excellent for writing and diplomacy.'},
+  '2-6':{t:'Pure nurturer',s:'excellent',d:'Moon + Venus — the most nurturing combination. Natural in healing, family, art, and all care-giving professions.'},
+  '2-7':{t:'Spiritual depth',s:'good',d:'Moon + Ketu — highly intuitive and spiritually inclined. Inner knowing is the guide.'},
+  '2-8':{t:'Emotional vs Material',s:'tough',d:'Moon + Saturn — emotional sensitivity clashing with material harshness. Balance emotional nourishment with disciplined structure.'},
+  '2-9':{t:'Feeling and fire',s:'moderate',d:'Moon + Mars — emotional intensity that can inspire or explode. Channel passion into service and creative work.'},
+  '3-1':{t:'Wisdom in action',s:'excellent',d:'Jupiter + Sun — one of the most auspicious combinations. Knowledge and authority work hand in hand.'},
+  '3-2':{t:'Teacher and healer',s:'excellent',d:'Jupiter + Moon — profound wisdom paired with emotional intelligence. Natural healers, guides, and spiritual leaders.'},
+  '3-3':{t:'Wisdom and wealth',s:'excellent',d:'Double Jupiter — exceptional intelligence, optimism, and philosophical depth. Rare combination of wisdom and abundance.'},
+  '3-4':{t:'Wisdom blocked',s:'difficult',d:'Jupiter + Rahu — knowledge and expansion frustrated by instability. Guard against overconfidence.'},
+  '3-5':{t:'The Speaker',s:'excellent',d:'Jupiter + Mercury — the finest communication combination. Eloquence, knowledge, and the power to inspire.'},
+  '3-6':{t:'Knowledge vs Pleasure',s:'moderate',d:'Jupiter + Venus — wisdom sometimes overruled by desire for comfort. Guard against indulgence.'},
+  '3-7':{t:'Philosopher',s:'good',d:'Jupiter + Ketu — deep spiritual and philosophical wisdom. May be too detached for worldly success without grounding.'},
+  '3-8':{t:'Wisdom restricted',s:'difficult',d:'Jupiter + Saturn — expansion meets contraction. Success comes slowly and only through extreme discipline.'},
+  '3-9':{t:'Wise warrior',s:'good',d:'Jupiter + Mars — teacher and protector. Excellent for law, justice, and any field requiring courage with wisdom.'},
+  '4-1':{t:'Structure needs direction',s:'moderate',d:'Rahu + Sun — ambition is high but the path is unclear. Focus on one goal at a time.'},
+  '4-2':{t:'Stability through feeling',s:'moderate',d:'Rahu + Moon — instability calmed by emotional intelligence. Routines and family connection are anchors.'},
+  '4-3':{t:'Ideas without follow-through',s:'difficult',d:'Rahu + Jupiter — grand ideas that struggle to manifest. Needs strong daily discipline.'},
+  '4-4':{t:'Double Rahu',s:'difficult',d:'Double Rahu energy — extreme instability. Grounding practices are essential, not optional.'},
+  '4-5':{t:'Restless builder',s:'moderate',d:'Rahu + Mercury — quick mind but scattered focus. Channel restlessness into one clear project.'},
+  '4-6':{t:'Stability through beauty',s:'good',d:'Rahu + Venus — creative talent that can ground unstable Rahu energy. Home and beauty are stabilizing.'},
+  '4-7':{t:'Hidden wisdom',s:'good',d:'Rahu + Ketu — the axis of karma and spirituality. Powerful mystical potential.'},
+  '4-8':{t:'Two heavy planets',s:'tough',d:'Rahu + Saturn — the heaviest combination. Service, humility, and patience are the only path through.'},
+  '4-9':{t:'Force without direction',s:'difficult',d:'Rahu + Mars — impulsive energy that causes conflict. Channel into disciplined physical work.'},
+  '5-1':{t:'Quick leader',s:'good',d:'Mercury + Sun — intellectual authority. Quick decisions, good communication of leadership vision.'},
+  '5-2':{t:'Intuitive communicator',s:'good',d:'Mercury + Moon — sharp intuition meets communication skill. Excellent for media and counseling.'},
+  '5-3':{t:'The Speaker',s:'excellent',d:'Mercury + Jupiter — eloquence, wisdom, and the power to inspire through words.'},
+  '5-4':{t:'Restless mind',s:'moderate',d:'Mercury + Rahu — brilliant but scattered. Focus is the lifetime practice.'},
+  '5-5':{t:'Double Mercury',s:'good',d:'Double Mercury — extremely sharp and communicative. The challenge is developing depth alongside speed.'},
+  '5-6':{t:'Charming communicator',s:'excellent',d:'Mercury + Venus — natural in sales, arts, media, and relationships. Communication blessed by charm.'},
+  '5-7':{t:'Deep thinker',s:'good',d:'Mercury + Ketu — analytical mind meets spiritual depth. Excellent for research and writing.'},
+  '5-8':{t:'Business mind',s:'good',d:'Mercury + Saturn — disciplined intelligence applied to business. Builds lasting wealth through careful analysis.'},
+  '5-9':{t:'Action and words',s:'good',d:'Mercury + Mars — decisive communication with bold action. Excellent for negotiations and competitive fields.'},
+  '6-1':{t:'Nurturer in charge',s:'moderate',d:'Venus + Sun — beauty and authority together. Conscious balance between self-assertion and relationship harmony required.'},
+  '6-2':{t:'Pure love',s:'excellent',d:'Venus + Moon — the most harmonious combination for relationships and family life.'},
+  '6-3':{t:'Creative abundance',s:'excellent',d:'Venus + Jupiter — beauty meets wisdom. Finest combination for artists, healers, and teachers.'},
+  '6-4':{t:'Beauty needs roots',s:'moderate',d:'Venus + Rahu — creative talent destabilized by restlessness. Build security before pursuing artistic dreams.'},
+  '6-5':{t:'Charm and movement',s:'excellent',d:'Venus + Mercury — charming, communicative, and creative. Naturally magnetic and socially successful.'},
+  '6-6':{t:'Double Venus',s:'good',d:'Double Venus — deeply beautiful and loving energy. Guard against overindulgence.'},
+  '6-7':{t:'Beauty and spirit',s:'good',d:'Venus + Ketu — artistic and spiritually sensitive. Beauty experienced as a spiritual practice.'},
+  '6-8':{t:'Love vs Duty',s:'difficult',d:'Venus + Saturn — beauty desires pleasure; Saturn demands sacrifice. Relationships feel constrained by duty.'},
+  '6-9':{t:'Passion for beauty',s:'moderate',d:'Venus + Mars — passionate creative energy. Channel passion into art, not conflict.'},
+  '7-1':{t:'Wise leader',s:'moderate',d:'Ketu + Sun — spiritual wisdom seeking worldly authority. May feel out of place in material leadership roles.'},
+  '7-2':{t:'Deep intuition',s:'good',d:'Ketu + Moon — profound psychic and intuitive abilities. The most spiritually sensitive combination.'},
+  '7-3':{t:'Spiritual wisdom',s:'good',d:'Ketu + Jupiter — deep philosophical insight. Natural in mysticism and ancient wisdom traditions.'},
+  '7-4':{t:'Hidden stability',s:'good',d:'Ketu + Rahu — the karmic axis. Deep spiritual work that stabilizes external restlessness.'},
+  '7-5':{t:'Analytical seeker',s:'good',d:'Ketu + Mercury — research mind meets spiritual depth. Excellent for investigation and writing.'},
+  '7-6':{t:'Beauty of solitude',s:'moderate',d:'Ketu + Venus — spiritual beauty. May withdraw from worldly pleasures. Guard against excessive isolation.'},
+  '7-7':{t:'The Mystic',s:'moderate',d:'Double Ketu — extreme spiritual depth. Must maintain connection with ordinary life.'},
+  '7-8':{t:'Spiritual vs Material',s:'difficult',d:'Ketu + Saturn — renunciation meets material demand. Profound spiritual potential blocked by material obligations.'},
+  '7-9':{t:'Warrior and Seeker',s:'difficult',d:'Ketu + Mars — the restless spiritual warrior. Deep practices are the only anchor.'},
+  '8-1':{t:'Power through struggle',s:'difficult',d:'Saturn + Sun — tension between authority and restriction. Success through immense persistence. Never quit.'},
+  '8-2':{t:'Material vs Emotional',s:'tough',d:'Saturn + Moon — emotional needs suppressed by material demands. Balance earning with emotional nourishment daily.'},
+  '8-3':{t:'Wealth through wisdom',s:'good',d:'Saturn + Jupiter — slow but extraordinary wealth building. Discipline applied to knowledge creates lasting success.'},
+  '8-4':{t:'Double weight',s:'tough',d:'Saturn + Rahu — two heavy planets together. Service and humility are the keys to eventual relief.'},
+  '8-5':{t:'Disciplined business',s:'good',d:'Saturn + Mercury — business acumen built through careful analysis and discipline.'},
+  '8-6':{t:'Duty over pleasure',s:'moderate',d:'Saturn + Venus — success in industries combining art with structure: architecture, design, luxury craftsmanship.'},
+  '8-7':{t:'Karmic weight',s:'difficult',d:'Saturn + Ketu — heavy karmic energy. Spiritual practice and service to others are essential.'},
+  '8-8':{t:'Double Saturn',s:'difficult',d:'Double Saturn — extreme discipline, extreme potential, extreme obstacles. The longest path to the highest achievement.'},
+  '8-9':{t:'Power and obstacles',s:'moderate',d:'Saturn + Mars — powerful action capacity but constant friction. Channel aggression into disciplined hard work.'},
+  '9-1':{t:'Commander',s:'excellent',d:'Mars + Sun — the commander combination. Bold action paired with authority. Highly favorable for entrepreneurs, athletes.'},
+  '9-2':{t:'Passionate empath',s:'moderate',d:'Mars + Moon — passionate but emotionally volatile. Channel fire into creative or physical expression.'},
+  '9-3':{t:'Wise warrior',s:'good',d:'Mars + Jupiter — the just warrior. Courage guided by wisdom. Excellent in law, justice, sports.'},
+  '9-4':{t:'Force and chaos',s:'difficult',d:'Mars + Rahu — explosive combination. Discipline and physical outlets are essential.'},
+  '9-5':{t:'Bold communicator',s:'good',d:'Mars + Mercury — decisive action with sharp communication. Excellent in negotiations and competitive fields.'},
+  '9-6':{t:'Passionate lover',s:'moderate',d:'Mars + Venus — intense passion for beauty. Channel into art rather than relationship drama.'},
+  '9-7':{t:'Restless seeker',s:'difficult',d:'Mars + Ketu — spiritual warrior torn between action and withdrawal. Never make major decisions when angry.'},
+  '9-8':{t:'Iron determination',s:'moderate',d:'Mars + Saturn — extreme obstacles but extreme resilience. Success through relentless effort.'},
+  '9-9':{t:'Double Mars',s:'moderate',d:'Double Mars — immense energy and courage. Must channel into constructive action.'}
+};
+const JOURNEY_S={excellent:{cls:'js-excellent',label:'Excellent journey'},good:{cls:'js-good',label:'Favorable journey'},moderate:{cls:'js-moderate',label:'Balanced journey'},difficult:{cls:'js-difficult',label:'Uphill journey'},tough:{cls:'js-tough',label:'Demanding journey'}};
+const PY_LUCKY={1:{t:'New Beginnings',d:'Launch projects, take leadership, start ventures.',col:'Gold, Orange, Red',wear:'Saffron, red, orange — especially on Sundays',item:'Red coral or garnet jewelry; new leather wallet',avoid:'Dark blues and blacks',food:'Wheat, jaggery, red lentils'},2:{t:'Partnerships',d:'Build alliances, cooperate deeply.',col:'White, Silver, Cream',wear:'White, cream, silver — especially on Mondays',item:'Silver bracelet; white flowers; moonstone',avoid:'Harsh reds',food:'White rice, milk, coconut'},3:{t:'Creativity & Joy',d:'Express yourself, network, expand.',col:'Yellow, Gold, Turmeric',wear:'Yellow, golden yellow — especially on Thursdays',item:'Yellow sapphire or citrine; books',avoid:'Grey and black',food:'Turmeric, ghee, bananas, chickpeas'},4:{t:'Hard Work & Foundation',d:'Discipline now pays for years.',col:'Dark Blue, Grey',wear:'Dark blue, grey, earthy tones on Saturdays',item:'Hessonite (gomed) ring; grounding crystals',avoid:'Bright flashy colors',food:'Mustard oil, black sesame, dark legumes'},5:{t:'Change & Freedom',d:'Major shifts and new opportunities.',col:'Green, Mixed, Multi-color',wear:'Green, multi-color, bright mixed on Wednesdays',item:'Emerald or tourmaline; travel accessories',avoid:'Monotone wardrobe',food:'Green vegetables, leafy foods, fresh fruits'},6:{t:'Family & Service',d:'Home, loved ones, service first.',col:'White, Pink, Pastel Blue',wear:'White, pink, pastels — especially on Fridays',item:'Diamond or opal; silk fabric; rose quartz',avoid:'Harsh or aggressive colors',food:'White sweets, sugarcane, dairy'},7:{t:'Introspection & Wisdom',d:'Retreat, research, spiritual growth.',col:'Smoke Grey, Earthy Green',wear:'Grey, muted greens, natural fabrics on Tuesdays',item:"Cat's eye stone; books on spirituality",avoid:'Loud colors and crowds',food:'Sesame, light sattvic diet'},8:{t:'Power & Wealth',d:'Peak career year. Claim authority.',col:'Black, Navy, Dark Blue',wear:'Black, dark navy — especially on Saturdays',item:'Blue sapphire (consult) or amethyst; iron ring',avoid:'Bright pinks and whites',food:'Black sesame, mustard oil, dark leafy vegetables'},9:{t:'Completion & Release',d:'Finish, clear debts, forgive.',col:'Red, Coral, Crimson',wear:'Red, coral — especially on Tuesdays',item:'Red coral or carnelian; copper bracelet',avoid:'Indigo and dark blue',food:'Red lentils, pomegranate, jaggery'}};
+const PY_INFO={1:{t:'New Beginnings',d:'Launch projects, take leadership, start ventures.'},2:{t:'Partnerships',d:'Build alliances, cooperate deeply.'},3:{t:'Creativity & Joy',d:'Express yourself, network, expand.'},4:{t:'Hard Work & Foundation',d:'Discipline now pays for years.'},5:{t:'Change & Freedom',d:'Major shifts and new opportunities.'},6:{t:'Family & Service',d:'Home, loved ones, service first.'},7:{t:'Introspection & Wisdom',d:'Retreat, research, spiritual growth.'},8:{t:'Power & Wealth',d:'Peak career year. Claim authority.'},9:{t:'Completion & Release',d:'Finish, clear debts, forgive.'}};
+const CYCLE_MN={1:{n:'Sun Cycle',d:'Self-discovery, leadership, independence'},2:{n:'Moon Cycle',d:'Relationships, emotions, partnerships'},3:{n:'Jupiter Cycle',d:'Growth, creativity, learning'},4:{n:'Rahu Cycle',d:'Challenges, change, transformation'},5:{n:'Mercury Cycle',d:'Communication, movement, versatility'},6:{n:'Venus Cycle',d:'Love, home, beauty, responsibility'},7:{n:'Ketu Cycle',d:'Introspection, spirituality, wisdom'},8:{n:'Saturn Cycle',d:'Hard work, discipline, material mastery'},9:{n:'Mars Cycle',d:'Completion, courage, humanitarian service'}};
+const PLN={1:'Sun',2:'Moon',3:'Jupiter',4:'Rahu',5:'Mercury',6:'Venus',7:'Ketu',8:'Saturn',9:'Mars'};
+const PC={1:'#B85808',2:'#1050A0',3:'#887808',4:'#305870',5:'#106830',6:'#880850',7:'#305820',8:'#202020',9:'#901808'};
+const PBG={1:'#FEF0D8',2:'#E0ECFC',3:'#FEFAD8',4:'#E8EEF5',5:'#D8F5E8',6:'#FEE8F0',7:'#E8F0E0',8:'#E8E8E8',9:'#FEE8E0'};
+const MN={1:{n:'Self & Leadership',s:'Leadership',d:'Willpower, independence, new beginnings'},2:{n:'Emotions & Partnerships',s:'Partnerships',d:'Cooperation, intuition, diplomacy'},3:{n:'Expression & Creativity',s:'Creativity',d:'Joy, communication, artistic talent'},4:{n:'Discipline & Stability',s:'Foundation',d:'Order, planning, hard work'},5:{n:'Freedom & Change',s:'Freedom',d:'Versatility, travel, adaptability'},6:{n:'Home & Nurturing',s:'Family',d:'Responsibility, beauty, love'},7:{n:'Spirituality & Intuition',s:'Wisdom',d:'Analysis, mystery, inner knowing'},8:{n:'Ambition & Wealth',s:'Wealth',d:'Authority, business, material power'},9:{n:'Compassion & Vision',s:'Humanity',d:'Completion, universal love, wisdom'}};
+const CONFLICTS={
+  '1-8':{nums:[1,8],title:'Sun vs Saturn conflict',desc:'Authority meets constant delay. Success comes through immense patience.',remedy:'Offer water to Sun each morning AND light a mustard oil lamp every Saturday. What comes fast to others arrives more durably for you.'},
+  '2-8':{nums:[2,8],title:'Moon vs Saturn tension',desc:'Emotional sensitivity clashing with material harshness. Risk of depression.',remedy:'Moon remedy Mondays (white, silver, water). Saturn service Saturdays. Balance earning with emotional nourishment.'},
+  '3-8':{nums:[3,8],title:'Jupiter vs Saturn challenge',desc:'Wisdom and expansion frustrated by Saturn restriction.',remedy:'Thursday Jupiter worship + Saturday Saturn service. Disciplined optimism is the daily practice.'},
+  '6-8':{nums:[6,8],title:'Venus vs Saturn friction',desc:'Desire for beauty constrained by duty. Relationships feel heavy with obligation.',remedy:'Friday Venus ritual (flowers, fragrance) + Saturday Saturn service. Keep romantic and financial decisions separate.'},
+  '7-9':{nums:[7,9],title:'Ketu vs Mars restlessness',desc:'Spirituality calls for withdrawal; Mars demands action. Creates restlessness.',remedy:'Tuesday vigorous exercise (Mars) + Tuesday evening 20 min silence (Ketu). Never make major decisions when angry.'},
+  '1-6':{nums:[1,6],title:'Sun vs Venus mild tension',desc:'Independence vs partnership — the self may overshadow relationship needs.',remedy:'Sunday leadership + Friday softening. Consciously practice appreciation in relationships.'}
+};
+const INTENSITY={1:{1:'Some leadership.',2:'Strong willpower and independence.',3:'Dominant ego — needs humility practice.',4:'Extreme drive — channel into purposeful leadership.'},2:{1:'Good cooperation.',2:'Very intuitive and empathetic.',3:'Over-sensitive — set emotional boundaries.',4:'Hyper-empathetic — daily grounding essential.'},3:{1:'Good expression.',2:'Very expressive and communicative.',3:'Overly talkative or scattered — focus is key.',4:'Extreme expressiveness — practice listening.'},4:{1:'Practical and organized.',2:'Highly disciplined.',3:'Rigid — allow flexibility.',4:'Extreme rigidity — embrace uncertainty.'},5:{1:'Adaptable and free.',2:'Very versatile and energetic.',3:'Restless — build follow-through deliberately.',4:'Extreme restlessness — structure is essential.'},6:{1:'Responsible and caring.',2:'Very nurturing.',3:'Over-responsible — practice receiving too.',4:'Extreme self-sacrifice — attend to personal needs.'},7:{1:'Deep thinker.',2:'Very analytical and intuitive.',3:'Withdrawn — stay connected to community.',4:'Extreme introspection — guard against detachment.'},8:{1:'Ambitious.',2:'Very driven for success.',3:'Power-hungry or workaholic — balance with service.',4:'Extreme materialism — ethics must anchor.'},9:{1:'Compassionate.',2:'Very humanitarian.',3:'Prone to anger — grounding practices essential.',4:'Extreme idealism — channel rage constructively.'}};
+const DAYS=[{n:'Sun',pl:'Sun',num:1,c:'#B85808',bg:'#FEF0D8',lk:'Red/Orange',act:'Leadership calls · authority decisions · new ventures · approach seniors',mt:'Om Suryaya Namaha'},{n:'Mon',pl:'Moon',num:2,c:'#1050A0',bg:'#E0ECFC',lk:'White/Silver',act:'Emotional talks · family matters · creative work · nurturing conversations',mt:'Om Chandraya Namaha'},{n:'Tue',pl:'Mars',num:9,c:'#901808',bg:'#FEE8E0',lk:'Red/Coral',act:'Bold action · physical starts · competitive moves · dispute resolution',mt:'Om Mangalaya Namaha'},{n:'Wed',pl:'Mercury',num:5,c:'#106830',bg:'#D8F5E8',lk:'Green',act:'Sign contracts · negotiations · travel · networking · education',mt:'Om Budhaya Namaha'},{n:'Thu',pl:'Jupiter',num:3,c:'#887808',bg:'#FEFAD8',lk:'Yellow/Gold',act:'Investments · expansion · legal matters · spiritual work · teaching',mt:'Om Gurave Namaha'},{n:'Fri',pl:'Venus',num:6,c:'#880850',bg:'#FEE8F0',lk:'White/Pink',act:'Relationships · luxury purchases · social events · art · beauty',mt:'Om Shukraya Namaha'},{n:'Sat',pl:'Saturn',num:8,c:'#202020',bg:'#E8E8E8',lk:'Black/Navy',act:'Property · long-term planning · real estate · discipline · hard tasks',mt:'Om Shanaye Namaha'}];
+const CB={1:{1:100,2:85,3:85,4:50,5:85,6:65,7:45,8:85,9:85},2:{1:85,2:100,3:85,4:65,5:80,6:85,7:65,8:40,9:40},3:{1:85,2:85,3:100,4:40,5:85,6:85,7:40,8:40,9:85},4:{1:65,2:75,3:40,4:100,5:60,6:80,7:85,8:65,9:40},5:{1:85,2:80,3:85,4:60,5:100,6:85,7:60,8:80,9:85},6:{1:65,2:85,3:85,4:80,5:85,6:100,7:80,8:85,9:60},7:{1:45,2:65,3:40,4:85,5:60,6:80,7:100,8:40,9:20},8:{1:85,2:40,3:40,4:65,5:80,6:85,7:40,8:100,9:20},9:{1:85,2:40,3:85,4:40,5:85,6:60,7:20,8:20,9:100}};
+const CAR={1:{r:['Entrepreneur','CEO','Politician','Military Officer'],st:'Solo leadership suits you. You need autonomy.',sec:['Government','Self-employment','Sports'],av:'Constant approval-seeking'},2:{r:['Counselor','HR Manager','Mediator','Nurse'],st:'Supportive cooperative environments energize you.',sec:['Healthcare','Education','NGO'],av:'Highly competitive lone-wolf roles'},3:{r:['Writer','Marketer','Actor','Speaker'],st:'Communication and creativity are your core gifts.',sec:['Media','Advertising','Entertainment'],av:'Repetitive data work without interaction'},4:{r:['Engineer','Accountant','Project Manager','Architect'],st:'You build systems that last.',sec:['Construction','Finance','Law'],av:'Chaotic undefined environments'},5:{r:['Sales Professional','Journalist','Digital Marketer','Startup Founder'],st:'Change, variety, and freedom are essential.',sec:['Travel','Media','Technology'],av:'Monotonous rigid structures'},6:{r:['Doctor','Interior Designer','Teacher','Chef'],st:'Service and beauty are your currency.',sec:['Healthcare','Design','Hospitality'],av:'Cold purely transactional industries'},7:{r:['Researcher','Data Scientist','Astrologer','Investigator'],st:'Depth over breadth. Research are your strengths.',sec:['Research','Academia','Spirituality'],av:'High-pressure sales environments'},8:{r:['Business Owner','Investment Banker','Real Estate Developer','CEO'],st:'Built for high-stakes material success.',sec:['Finance','Real Estate','Corporate Leadership'],av:'Roles without growth or upside'},9:{r:['Social Worker','Doctor','Spiritual Leader','Artist'],st:'Driven by purpose beyond profit.',sec:['NGO','Healthcare','Arts'],av:'Purely profit-driven roles'}};
+const KUA_D={1:{g:'East',el:'Water',co:'Blue/Black',good:{S:'Sheng Chi — Success',N:'Tien Yi — Health',SE:'Nien Yen — Relationships',E:'Fu Wei — Growth'},bad:{W:'Wu Gui',NW:'Liu Sha',NE:'Chueh Ming',SW:'Ho Hai'}},2:{g:'West',el:'Earth',co:'Yellow/Brown',good:{NE:'Sheng Chi',W:'Tien Yi',NW:'Nien Yen',SW:'Fu Wei'},bad:{E:'Wu Gui',SE:'Liu Sha',S:'Chueh Ming',N:'Ho Hai'}},3:{g:'East',el:'Wood',co:'Green',good:{N:'Sheng Chi',S:'Tien Yi',E:'Nien Yen',SE:'Fu Wei'},bad:{SW:'Wu Gui',NE:'Liu Sha',W:'Chueh Ming',NW:'Ho Hai'}},4:{g:'East',el:'Wood',co:'Green',good:{S:'Sheng Chi',N:'Tien Yi',SE:'Nien Yen',E:'Fu Wei'},bad:{NW:'Wu Gui',W:'Liu Sha',SW:'Chueh Ming',NE:'Ho Hai'}},5:{g:'West',el:'Earth',co:'Yellow'},6:{g:'West',el:'Metal',co:'White/Silver',good:{W:'Sheng Chi',NE:'Tien Yi',SW:'Nien Yen',NW:'Fu Wei'},bad:{SE:'Wu Gui',E:'Liu Sha',N:'Chueh Ming',S:'Ho Hai'}},7:{g:'West',el:'Metal',co:'White/Gold',good:{NW:'Sheng Chi',SW:'Tien Yi',NE:'Nien Yen',W:'Fu Wei'},bad:{E:'Wu Gui',SE:'Liu Sha',S:'Chueh Ming',N:'Ho Hai'}},8:{g:'West',el:'Earth',co:'Yellow/Beige',good:{NE:'Sheng Chi',NW:'Tien Yi',W:'Nien Yen',SW:'Fu Wei'},bad:{S:'Wu Gui',N:'Liu Sha',SE:'Chueh Ming',E:'Ho Hai'}},9:{g:'East',el:'Fire',co:'Red/Purple',good:{E:'Sheng Chi',SE:'Tien Yi',S:'Nien Yen',N:'Fu Wei'},bad:{NE:'Wu Gui',SW:'Liu Sha',NW:'Chueh Ming',W:'Ho Hai'}}};
+const DF={N:'North',S:'South',E:'East',W:'West',NE:'NE',NW:'NW',SE:'SE',SW:'SW'};
+const REM={1:{pl:'Sun',day:'Sunday',col:'Red/Orange',mt:'Om Suryaya Namaha — 108x at sunrise',L:['Wake before sunrise, offer water facing East','Surya Namaskar 12 rounds daily','First meal within 1 hour of sunrise'],D:['Wheat, jaggery, red cloth on Sundays','Feed cows; support father figures'],W:['Red or saffron Sundays; red thread right wrist'],C:['Ruby or Red Garnet in gold setting']},2:{pl:'Moon',day:'Monday',col:'White/Silver',mt:'Om Chandraya Namaha — 108x Mondays',L:['Drink from silver vessel daily','Meditate in moonlight on full moon','Emotional journaling before sleep'],D:['White rice, milk, cloth on Mondays','Feed birds; support mothers'],W:['White or cream Mondays; silver bracelet'],C:['Pearl or Moonstone in silver']},3:{pl:'Jupiter',day:'Thursday',col:'Yellow/Gold',mt:'Om Gurave Namaha — 108x Thursdays',L:['Study a wisdom text weekly','Verbal gratitude each morning','Actively seek a mentor'],D:['Yellow items, turmeric, books Thursdays','Donate to education'],W:['Yellow or gold Thursdays'],C:['Yellow Sapphire or Citrine in gold']},4:{pl:'Rahu',day:'Saturday',col:'Dark Blue/Grey',mt:'Om Rahave Namaha — 108x Saturdays',L:['Walk barefoot on grass 15 min daily','One non-negotiable daily routine','Avoid shortcuts and impulsive decisions'],D:['Black sesame, mustard oil Saturdays','Feed dogs and crows'],W:['Dark blue or grey Saturdays'],C:['Hessonite (Gomed) in silver']},5:{pl:'Mercury',day:'Wednesday',col:'Green',mt:'Om Budhaya Namaha — 108x Wednesdays',L:['Read or write 20 min daily','Alternate nostril pranayama daily','Meaningful debate or conversation'],D:['Green vegetables, books Wednesdays','Donate to schools'],W:['Green on Wednesdays'],C:['Emerald or Green Tourmaline in gold']},6:{pl:'Venus',day:'Friday',col:'White/Pink',mt:'Om Shukraya Namaha — 108x Fridays',L:['Keep home clean, fragrant, beautiful','Practice creative art daily','Appreciate and support women'],D:['White sweets, flowers to women Fridays','Donate to arts causes'],W:['White, pink, pastels Fridays'],C:['Opal or White Sapphire in silver']},7:{pl:'Ketu',day:'Tuesday',col:'Smoke Grey',mt:'Om Ketave Namaha — 108x Tuesdays',L:['20 min silent meditation daily','Study astrology or ancient texts','One day per week fully in nature'],D:['Sesame, mixed items Tuesdays','Serve animals at shelters'],W:['Grey or mixed Tuesdays'],C:["Cat's Eye or Tiger's Eye in silver"]},8:{pl:'Saturn',day:'Saturday',col:'Black/Navy',mt:'Om Shanaye Namaha — 108x Saturdays',L:['Wake at exact same time every day','One act of service to poor/elderly weekly','Light mustard oil lamp Saturday evenings'],D:['Black sesame, iron, oil Saturdays','Feed the poor; donate blankets'],W:['Black or dark navy Saturdays; iron ring'],C:['Amethyst or Blue Sapphire (consult first)']},9:{pl:'Mars',day:'Tuesday',col:'Red/Coral',mt:'Om Mangalaya Namaha — 108x Tuesdays',L:['Vigorous exercise 3 days/week','Channel anger into constructive projects','Daily acts of courage: speak up'],D:['Red lentils, jaggery Tuesdays','Support athletes or military welfare'],W:['Red or coral Tuesdays; copper bracelet'],C:['Red Coral or Carnelian in gold']}};
+
+const S={G:'',CT:'phone',REL:'romantic',SUNRISE:'no',selDay:new Date().getDay()};
+function nav(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById('screen'+id).classList.add('on');window.scrollTo(0,0);}
+function pick(segId,btn,key,val){document.querySelectorAll('#'+segId+' .sb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');S[key]=val;}
+
+/* ── CORE MATH ── */
+function red(n){n=Math.abs(Math.round(n));while(n>9)n=String(n).split('').reduce((a,b)=>a+parseInt(b),0);return n;}
+
+/* FIX 1: buildC uses ONLY birth date digits — no Driver/Conductor addition */
+function buildC(digits){
+  const c={1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  digits.filter(d=>d!==0).forEach(d=>{if(d>=1&&d<=9)c[d]++;});
+  return c;
+}
+
+function chalStr(s){return s.toUpperCase().replace(/[^A-Z]/g,'').split('').reduce((a,ch)=>a+(CHAL[ch]||0),0);}
+function master(s,type){
+  if(type==='biz'){const L=s.replace(/[^A-Za-z]/g,'');if(L.length){const sum=chalStr(s);return{single:red(sum),compound:sum};}const D=s.replace(/[^0-9]/g,'');return D.length?{single:red(D.split('').reduce((a,b)=>a+parseInt(b),0)),compound:0}:{single:0,compound:0};}
+  const hasL=/[A-Za-z]/.test(s),hasD=/[0-9]/.test(s);
+  if(hasL&&hasD){const letterSum=chalStr(s);const digitSum=s.replace(/[^0-9]/g,'').split('').reduce((a,b)=>a+parseInt(b),0);const total=letterSum+digitSum;return{single:red(total),compound:total,mixed:true};}
+  if(hasD){const sum=s.replace(/[^0-9]/g,'').split('').reduce((a,b)=>a+parseInt(b),0);return{single:red(sum),compound:sum};}
+  if(hasL){const sum=chalStr(s);return{single:red(sum),compound:sum};}
+  return{single:0,compound:0};
+}
+
+function shiftDate(dob){const d=new Date(dob);d.setDate(d.getDate()-1);return d.toISOString().split('T')[0];}
+function kuaYear(d){const p=d.split('-');let y=parseInt(p[0]);const m=parseInt(p[1]),day=parseInt(p[2]);if(m<2||(m===2&&day<4))y--;return y;}
+function calcKua(d,g){const y=kuaYear(d);const yr2=red(String(y).split('').reduce((a,b)=>a+parseInt(b),0));if(g==='M'){let k=red(11-yr2);return k===5?2:k;}else{let k=red(yr2+4);return k===5?8:k;}}
+function calcDriver(d){return red(parseInt(d.split('-')[2]));}
+function calcCond(d){return red(d.replace(/-/g,'').split('').map(Number).reduce((a,b)=>a+b,0));}
+
+/* FIX 2: Personal Year with birthday cut-off */
+function calcPY(dob){
+  const now=new Date();
+  const[y,m,d]=dob.split('-').map(Number);
+  const birthThisYear=new Date(now.getFullYear(),m-1,d);
+  const yearForCalc=now>=birthThisYear?now.getFullYear():now.getFullYear()-1;
+  return red(d+m+red(yearForCalc));
+}
+
+/* Personal Month = Personal Year + current month number, reduced */
+function calcPM(dob){
+  const py=calcPY(dob);
+  const now=new Date();
+  const[,m,d]=dob.split('-').map(Number);
+  const birthThisYear=new Date(now.getFullYear(),m-1,d);
+  const yearForCalc=now>=birthThisYear?now.getFullYear():now.getFullYear()-1;
+  const currentMonth=now.getMonth()+1;
+  return red(py+currentMonth);
+}
+
+/* Personal Day = Personal Month + day of month, reduced */
+function calcPD(dob){
+  const pm=calcPM(dob);
+  return red(pm+new Date().getDate());
+}
+
+function score(n,dr,co,pres){const sc=[];if(dr)sc.push(CB[dr][n]||50);if(co)sc.push(CB[co][n]||50);pres.forEach(p=>{if(p!==dr&&p!==co)sc.push((CB[p][n]||50)*0.4);});return sc.length?Math.round(sc.reduce((a,b)=>a+b)/sc.length):50;}
+function scC(s){if(s>=80)return{bg:'#1A1208',tc:'#F4EFE6',bc:'#1A1208'};if(s>=65)return{bg:'#D8F0C0',tc:'#0A2808',bc:'#4A7818'};if(s>=45)return{bg:'#ECEAE4',tc:'#2A2018',bc:'#9A8868'};if(s>=25)return{bg:'#FEF0C0',tc:'#4A2808',bc:'#B89010'};return{bg:'#FEE0E0',tc:'#580808',bc:'#B02828'};}
+function scL(s){return s>=80?'Excellent':s>=65?'Good':s>=45?'Acceptable':s>=25?'Caution':'Avoid';}
+function pow(dr,co,pres){const a=[];for(let i=1;i<=9;i++)if(score(i,dr,co,pres)>=65)a.push(i);return a.length?a:[1,5,8];}
+function detectConflicts(pres,dr,co){const act=new Set([...pres,dr,co]);return Object.values(CONFLICTS).filter(c=>c.nums.every(n=>act.has(n)));}
+
+function calcCycles(rawDob,dr){
+  const p=rawDob.split('-');const m=parseInt(p[1]),yr=parseInt(p[0]);
+  const c1=red(m);const c2=dr;const c3=red(yr);
+  const age=new Date().getFullYear()-yr;
+  const current=age<27?1:age<54?2:3;
+  return[
+    {n:c1,planet:CYCLE_MN[c1]||{n:'Cycle 1',d:''},range:'Birth — age 27',active:current===1,done:current>1},
+    {n:c2,planet:CYCLE_MN[c2]||{n:'Cycle 2',d:''},range:'Age 27 — 54',active:current===2,done:current>2},
+    {n:c3,planet:CYCLE_MN[c3]||{n:'Cycle 3',d:''},range:'Age 54 onwards',active:current===3,done:false}
+  ];
+}
+
+/* ── PHONE TAIL ── */
+function phoneTail(inp){
+  const d=inp.replace(/[^0-9]/g,'');if(d.length<2)return null;
+  const tail=d.slice(-2);const sum=red(parseInt(tail[0])+parseInt(tail[1]));
+  const heavy=[4,8,0].includes(sum);const smooth=[1,5,6].includes(sum);
+  const desc={0:'Zero ending — energy feels incomplete or blocked.',1:'Excellent — new beginnings, leadership energy flows.',2:'Supportive — good for relationship and emotional conversations.',3:'Creative — expressive and communicative energy.',4:'Caution: Rahu ending — delays and obstacles in daily interactions.',5:'Good — versatile, adaptable, communication flows.',6:'Excellent — nurturing, family, service energy.',7:'Spiritual — deep but may cause withdrawal.',8:'Caution: Saturn ending — heavy energy, delays in business calls.',9:'Completion energy — strong for closing deals.'};
+  return{tail,sum,heavy,smooth,desc:desc[sum]||''};
+}
+
+function nameSuggestion(inp,sc,dr,co,pres){
+  if(sc>=65||!inp.replace(/[^A-Za-z]/g,'').length)return'';
+  const pw=pow(dr,co,pres);const sugs=[];
+  for(const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){const r=master(inp+ch,'biz');if(pw.includes(r.single)){sugs.push({letter:ch,single:r.single});if(sugs.length>=3)break;}}
+  if(!sugs.length)return'';
+  return`<div style="margin-top:7px;padding:8px 10px;background:#E8F0FE;border:1.5px solid #2A60B0;border-radius:7px;"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#082878;margin-bottom:4px;">Name correction suggestions</div><div style="font-size:11px;color:#0E0902;line-height:1.7;">Adding a letter shifts Chaldean value to a Power Number for you: ${sugs.map(s=>`<span style="display:inline-block;background:#FFF;border:1.5px solid #2A60B0;border-radius:5px;padding:2px 8px;margin:2px;font-weight:700;font-size:12px;">${inp}${s.letter} → ${s.single} (${MN[s.single]?.n||''})</span>`).join('')}</div></div>`;
+}
+
+function compoundCard(compound,single){
+  const info=COMP[compound];if(!info||compound<=9)return'';
+  return`<div class="compound-badge" style="margin-top:6px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="font-size:18px;font-weight:700;color:#1A1208;">${compound}</span><span style="color:#C0A060;font-style:italic;">→</span><span style="font-size:18px;font-weight:700;color:#1A1208;">${single}</span><span style="font-size:11px;font-weight:700;color:#1A1208;">${info.n}</span></div><div style="font-size:11px;color:#5A4228;line-height:1.55;">${info.d}</div></div>`;
+}
+
+function renderGrid(counts){
+  const rows=[['tl','tc','tr'],['ml','mc','mr'],['bl','bc','br']];
+  const numAt={tl:4,tc:9,tr:2,ml:3,mc:5,mr:7,bl:8,bc:1,br:6};const rLbl=['Mind','Soul','Physical'];
+  let h='<div style="display:flex;align-items:center;gap:4px;"><div style="display:flex;flex-direction:column;">';
+  rows.forEach((row,ri)=>{
+    h+=`<div style="display:flex;align-items:center;height:58px;"><div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6A5438;width:44px;text-align:right;padding-right:5px;">${rLbl[ri]}</div>`;
+    row.forEach(pos=>{const n=numAt[pos],cnt=counts[n],hl=cnt>0;h+=`<div style="width:62px;height:58px;border:2px solid ${hl?'#1A1208':'#B0A090'};display:flex;align-items:center;justify-content:center;position:relative;background:${hl?'#EDE0C0':'#FFF'};"><div style="font-size:8px;color:#7A5C20;position:absolute;top:2px;left:4px;font-weight:700;">${n}</div>${cnt===0?`<div style="font-size:13px;color:#CCC;">—</div>`:`<div style="font-size:${cnt<=2?16:cnt===3?12:10}px;font-weight:700;color:#0E0902;letter-spacing:-1px;line-height:1.2;">${Array(Math.min(cnt,4)).fill(n).join(' ')}</div>`}</div>`;});h+='</div>';
+  });
+  h+='</div><div style="display:flex;flex-direction:column;justify-content:space-around;height:174px;padding-left:4px;">';
+  ['Action','Will','Result'].forEach(l=>h+=`<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#6A5438;width:32px;text-align:center;line-height:1.3;">${l}</div>`);
+  h+='</div></div>';return h;
+}
+
+let _dr7,_co7,_p7;
+function renderDays7(dr,co,pres){
+  _dr7=dr;_co7=co;_p7=pres;
+  const td=new Date().getDay();let g='';
+  DAYS.forEach((d,i)=>{const sc=score(d.num,dr,co,pres);const sel=i===S.selDay,ist=i===td;
+    g+=`<div class="d7c${sel?' active':''}${ist?' today':''}" style="background:${sel?d.bg:'#F4EFE6'};border-color:${sel?d.c:'#C0A870'};" onclick="selDay(${i})"><div class="d7n" style="color:${d.c};">${d.n}</div><div class="d7num" style="color:${d.c};">${d.num}</div><div class="d7dot" style="background:${sc>=65?d.c:'#C0B8A8'};"></div><div class="d7p" style="color:${sc>=65?d.c:'#8A7848'}">${d.pl}</div></div>`;
+  });
+  let details='';
+  DAYS.forEach((d,i)=>{const sc=score(d.num,dr,co,pres);const c=scC(sc);const ist=i===td;
+    details+=`<div class="dex" id="dexp${i}" style="background:${d.bg};border-color:${d.c};display:${i===S.selDay?'block':'none'};"><div style="font-size:12px;font-weight:700;color:${d.c};margin-bottom:4px;">${d.n}day — ${d.pl} · Number ${d.num}${ist?' (Today)':''}</div><div style="margin-bottom:5px;"><span class="vb" style="background:${c.bg};color:${c.tc};border:1.5px solid ${c.bc};">${scL(sc)} for you · ${sc}/100</span></div><div style="font-size:12px;color:#0E0902;line-height:1.85;"><strong style="font-weight:700;">Best actions:</strong> ${d.act}<br><strong style="font-weight:700;">Wear:</strong> ${d.lk} · <strong style="font-weight:700;">Mantra:</strong> ${d.mt} (108x)</div></div>`;
+  });
+  const el=document.getElementById('days7-wrap');if(el)el.innerHTML=`<div class="days7-grid">${g}</div>${details}`;
+}
+function selDay(i){const p=document.getElementById('dexp'+S.selDay);if(p)p.style.display='none';document.querySelectorAll('.d7c').forEach((el,idx)=>{el.classList.toggle('active',idx===i);el.style.background=idx===i?DAYS[idx].bg:'#F4EFE6';el.style.borderColor=idx===i?DAYS[idx].c:'#C0A870';});S.selDay=i;const n=document.getElementById('dexp'+i);if(n)n.style.display='block';}
+
+const PLT={'Mind (4·9·2)':{strong:'Sharp analytical mind, creative intelligence, excellent planning.',moderate:'Good mental capacity — deepen intuition and creativity.',developing:'Mental gifts latent; study and reflection unlock them.',absent:'Missing 4, 9, 2 — intellectual development is the life lesson. Structured study daily will transform this.'},'Soul (3·5·7)':{strong:'High emotional intelligence; connects deeply with others.',moderate:'Good emotional balance; feeling and reason well-integrated.',developing:'Inner world needs cultivation — journaling helps.',absent:'Missing 3, 5, 7 — emotional expression is the life lesson. Creative practice and honest conversation are the keys.'},'Physical (8·1·6)':{strong:'Grounded, hardworking; material success through discipline.',moderate:'Practical ability solid; consistent action manifests goals.',developing:'Building daily disciplines creates lasting results.',absent:'Missing 8, 1, 6 — material mastery is the life lesson. Daily discipline and financial education are essential.'},'Action (4·3·8)':{strong:'Natural executor — turns ideas into concrete reality.',moderate:'Good implementation; plan-action gaps bridgeable.',developing:'Accountability systems unlock action potential.',absent:'Missing 4, 3, 8 — execution is the life lesson. Find an accountability partner and set weekly deliverables.'},'Will (9·5·1)':{strong:'Exceptional inner drive; persists through obstacles.',moderate:'Good willpower that strengthens under pressure.',developing:'Short-term wins reinforce and build resolve.',absent:'Missing 9, 5, 1 — inner drive is the life lesson. Start with tiny daily commitments you never break.'},'Result (2·7·6)':{strong:'Actions produce visible, satisfying outcomes.',moderate:'Results grow as you clarify desires and align effort.',developing:'Completing what you start transforms outcomes.',absent:'Missing 2, 7, 6 — learning to complete and receive is the life lesson. Finish one thing fully before starting the next.'}};
+function plStr(nums,c){const f=nums.filter(n=>c[n]>0).length;return f===3?'strong':f===2?'moderate':f===1?'developing':'absent';}
+function arrowBlocks(c){const lines=[{nums:[4,9,2],n:'Mind Row',s:'Brilliant mind and creative intelligence.',d:'Developing intellectual focus is a key growth area.'},{nums:[3,5,7],n:'Soul Row',s:'Deep emotional intelligence; outstanding communicator.',d:'Emotional expression needs intentional cultivation.'},{nums:[8,1,6],n:'Physical Row',s:'Hardworking and grounded; discipline produces success.',d:'Practical matters and material stability require focused effort.'},{nums:[4,3,8],n:'Action Column',s:'Outstanding ability to convert vision into results.',d:'Converting ideas to action is a core life challenge.'},{nums:[9,5,1],n:'Will Column',s:'Exceptional inner drive — unstoppable when motivated.',d:'Building consistent inner drive is a central life lesson.'},{nums:[2,7,6],n:'Result Column',s:'Efforts reliably produce tangible, visible results.',d:'Clarity of purpose will dramatically improve outcomes.'}];
+  const arr=[];lines.forEach(l=>{const f=l.nums.filter(n=>c[n]>0).length;if(f===3)arr.push({t:'a',l:'Solid arrow — '+l.n,tx:l.s});else if(f===0)arr.push({t:'c',l:'Dashed arrow — '+l.n,tx:l.d});});
+  if(!arr.length)arr.push({t:'a',l:'Mixed grid pattern',tx:'Balanced mix — versatility and adaptability are your core strengths.'});return arr;
+}
+
+function choiceGuides(dr,co,pres){
+  const pw=pow(dr,co,pres);const avo=[];for(let i=1;i<=9;i++)if(score(i,dr,co,pres)<35)avo.push(i);
+  const cg=[{icon:'ti-device-mobile',title:'Phone Number',do:[`Target sum: ${pw.slice(0,4).join(', ')}`,'Ideal: sum = your Driver or Conductor','Check last 4 digits separately (ending analysis)'],dont:[`Avoid sum: ${avo.join(', ')||'check matrix'}`,'Accept random numbers without checking']},{icon:'ti-building',title:'Flat / House (alphanumeric)',do:['Enter full door number including letters (e.g. Flat 402B)',`Wealth: ${[1,5,8].filter(n=>score(n,dr,co,pres)>=45).join(', ')||'1, 8'}. Family: 2 or 6`],dont:[`Avoid: ${avo.join(', ')||'your avoid numbers'}`,'Ignore letters in the flat number']},{icon:'ti-car',title:'Vehicle (alphanumeric)',do:['Enter full plate including letters (e.g. MH01AB1234)','Chaldean letters + digits combined automatically'],dont:[`Avoid: ${avo.join(', ')||'check matrix'}`,'Only enter the numeric part']},{icon:'ti-building-bank',title:'Bank Account',do:[`Ideal sum: ${[1,5,6,8].filter(n=>score(n,dr,co,pres)>=45).join(', ')}`,`Best: matches Conductor (${co})`],dont:['Sum 4 (delays) or 7 (isolation) for wealth accounts']},{icon:'ti-calendar',title:'Important Dates',do:[`Best date sums: ${pw.slice(0,4).join(', ')}`,'Signings: Wed. Weddings: Fri. Launches: Sun/Mon'],dont:[`Avoid dates summing to: ${avo.join(', ')||'check matrix'}`]},{icon:'ti-briefcase',title:'Business Name',do:['Check Chaldean compound value (use Number Checker)','Aim for 1, 3, 5, 6, or 8 as single digit'],dont:['Name without checking Chaldean value','4 or 7 for commercial ventures']},];
+  return`<div>${cg.map((c,i)=>`<div style="${i>0?'padding-top:.75rem;border-top:1.5px solid #DDD8D0;':''} padding-bottom:.75rem;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0E0902;margin-bottom:.4rem;display:flex;align-items:center;gap:5px;"><i class="ti ${c.icon}" aria-hidden="true" style="font-size:13px;"></i>${c.title}</div><div class="ccs"><div class="cca ccg"><div class="cch">✓ Do</div><div class="cct">${c.do.map(r=>'· '+r).join('<br>')}</div></div><div class="cca ccr"><div class="cch">✗ Avoid</div><div class="cct">${c.dont.map(r=>'· '+r).join('<br>')}</div></div></div></div>`).join('')}</div>`;
+}
+
+function buildKua(k){const kd=KUA_D[k]||KUA_D[2];let h=`<div style="font-size:11px;color:#2A1A08;margin-bottom:.6rem;line-height:1.65;"><strong style="font-weight:700;">Color:</strong> ${kd.co} · <strong style="font-weight:700;">Group:</strong> ${kd.g} · Partners: ${kd.g==='East'?'Kua 1,3,4,9':'Kua 2,6,7,8'}</div>`;
+  if(kd.good){h+=`<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#0A3008;margin-bottom:.3rem;">Activate</div><div class="dirs">`;Object.entries(kd.good).forEach(([d,n])=>{h+=`<div class="dbox dg"><div class="dti">${n.split('—')[0].trim()}</div><div class="ddi">${DF[d]||d}</div><div class="dtx">${n.split('—')[1]?.trim()||''}</div></div>`;});h+=`</div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#500808;margin:.4rem 0 .3rem;">Avoid</div><div class="dirs">`;Object.entries(kd.bad||{}).forEach(([d,n])=>{h+=`<div class="dbox dr2"><div class="dti">${n.split('—')[0].trim()}</div><div class="ddi">${DF[d]||d}</div><div class="dtx">Avoid sleeping, desk, key decisions</div></div>`;});h+=`</div><div style="margin-top:.5rem;padding:8px 11px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:6px;font-size:11px;color:#0E0902;line-height:1.65;"><strong style="font-weight:700;">Sleep:</strong> Head toward ${kd.good?DF[Object.keys(kd.good)[0]]:'Success direction'} activates wealth overnight. <strong style="font-weight:700;">Desk:</strong> Face Success direction for important decisions.</div>`;}
+  return h;
+}
+
+function numAdv(single,type,sc,inp,dr,co,pres){const m=MN[single];const p=PLN[single];const good=sc>=65;const pw=pow(dr,co,pres);let b=`Carries <strong style="font-weight:700;">${m?.n}</strong> (${p}) energy. `;if(type==='phone')b+=good?'Aligned — every call radiates this energy in your favour.':'Creates friction. Aim for numbers summing to '+pw.slice(0,3).join(' or ')+'.';else if(type==='flat'||type==='vehicle')b+=good?'Supports your natural energy.':'Works against you. Consider alternatives if possible.';else if(type==='bank')b+=good?'Aligned with your wealth energy.':'Prefer sum '+pw.filter(n=>[1,5,6,8].includes(n)).join(', ')+' for primary accounts.';else if(type==='date')b+=good?'Favorable — proceed with confidence.':'Choose a date summing to '+pw.slice(0,3).join(' or ')+'.';else{b+=good?'Business name aligns with your chart.':'Adjust spelling: one letter can shift the Chaldean sum.';b+=` Ideal sums: 1, 3, 5, 6, 8.`;}return b;}
+
+function checkerCard(inp,type,dr,co,pres){
+  const{single,compound,mixed}=master(inp,type);
+  if(!single)return`<div style="padding:9px 11px;font-size:12px;color:#8A0808;background:#FEE8E8;border:1.5px solid #C04040;border-radius:7px;">Could not compute a value for "${inp}". For business names enter English letters; for numbers include digits.</div>`;
+  const sc=score(single,dr,co,pres);const c=scC(sc);const barC=sc>=65?'#2A6008':sc>=45?'#8A7010':'#901010';
+  const tail=type==='phone'?phoneTail(inp):null;
+  return`<div class="cr">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;">
+      <div style="width:40px;height:40px;border-radius:7px;background:${c.bg};border:2px solid ${c.bc};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:${c.tc};flex-shrink:0;">${single}</div>
+      <div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6A5438;">${type==='biz'?'Chaldean value':mixed?'Mixed alphanumeric (letters+digits)':'Master number'} of "${inp}"${compound>9?' · compound: '+compound:''}</div>
+      <div style="font-size:13px;font-weight:700;color:#0E0902;">${MN[single]?.n} · ${PLN[single]}</div></div>
+    </div>
+    ${mixed?`<div style="font-size:10px;color:#5A4228;background:#F4EFE6;border-radius:5px;padding:3px 8px;margin-bottom:5px;display:inline-block;">Chaldean letters + digits combined</div>`:''}
+    <div class="sbw"><div class="sbf" style="width:${sc}%;background:${barC};"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:#6A5438;margin-bottom:4px;"><span>Chart compatibility</span><span>${sc}/100</span></div>
+    <span class="vb" style="background:${c.bg};color:${c.tc};border:1.5px solid ${c.bc};">${scL(sc)}</span>
+    <div style="margin-top:.5rem;font-size:12px;color:#0E0902;line-height:1.65;">${numAdv(single,type,sc,inp,dr,co,pres)}</div>
+    ${compound>9?compoundCard(compound,single):''}
+    ${tail?`<div class="phone-tail"><strong style="font-weight:700;">Phone ending (${tail.tail}) → ${tail.sum}:</strong> ${tail.desc} ${tail.heavy?'<span style="color:#B02828;font-weight:700;">Heavy ending — consider changing last 2 digits.</span>':tail.smooth?'<span style="color:#2A6008;font-weight:700;">Smooth ending.</span>':''}</div>`:''}
+    ${(type==='biz'||type==='phone')?nameSuggestion(inp,sc,dr,co,pres):''}
+  </div>`;
+}
+
+function chToday(){const t=new Date();document.getElementById('chDob').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;}
+function runChecker(){
+  const dob=document.getElementById('chDob').value,inp=document.getElementById('chInp').value.trim();
+  if(!dob){alert('Enter a date of birth.');return;}if(!inp){alert('Enter something to check.');return;}
+  const dr2=calcDriver(dob),co2=calcCond(dob),digs=dob.replace(/-/g,'').split('').map(Number);
+  const cnts=buildC(digs);const pres2=[];for(let i=1;i<=9;i++)if(cnts[i]>0)pres2.push(i);
+  const td=new Date().getDay();const tdD=DAYS[td];const tsc=score(tdD.num,dr2,co2,pres2);const tc=scC(tsc);
+  const pd=calcPD(dob);const pm=calcPM(dob);
+  let h=checkerCard(inp,S.CT,dr2,co2,pres2);
+  h+=`<div class="cr" style="margin-top:.6rem;"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6A5438;margin-bottom:5px;">Today — ${tdD.n}day · ${tdD.pl} · Day number ${tdD.num} · Personal Day ${pd} · Personal Month ${pm}</div><span class="vb" style="background:${tc.bg};color:${tc.tc};border:1.5px solid ${tc.bc};margin-bottom:5px;display:inline-block;">${scL(tsc)} for this chart · ${tsc}/100</span><div style="font-size:12px;color:#0E0902;line-height:1.8;"><strong style="font-weight:700;">Best today:</strong> ${tdD.act}<br><strong style="font-weight:700;">Wear:</strong> ${tdD.lk} · <strong style="font-weight:700;">Mantra:</strong> ${tdD.mt}</div></div>`;
+  document.getElementById('chRes').innerHTML=h;
+}
+
+function runCompat(){
+  const aN=document.getElementById('cAN').value.trim()||'Person A',aD=document.getElementById('cAD').value;
+  const bN=document.getElementById('cBN').value.trim()||'Person B',bD=document.getElementById('cBD').value;
+  if(!aD||!bD){alert('Enter date of birth for both people.');return;}
+  const aDr=calcDriver(aD),aCo=calcCond(aD),bDr=calcDriver(bD),bCo=calcCond(bD);
+  const drSc=CB[aDr]?.[bDr]||50,coSc=CB[aCo]?.[bCo]||50;
+  const crossSc=Math.round(((CB[aDr]?.[bCo]||50)+(CB[aCo]?.[bDr]||50))/2);
+  const overall=Math.round(drSc*.35+coSc*.35+crossSc*.3);
+  const c=scC(overall);const rel=S.REL||'romantic';
+  const relTips={romantic:`Best for commitment: Personal Year 2 or 6. Ideal shared date sum: ${red(aDr+bDr)}. Home door number: ${red(aDr+bDr)} or ${red(aCo+bCo)}.`,business:`Best signing days: Wednesday or Thursday. Shared lucky number: ${red(aDr+bDr)}.`,friendship:`Bond deepens through ${MN[red(aDr+bDr)]?.n||'shared activities'}. Respect each other's missing numbers.`,family:`Family harmony: respect each person's core Driver energy. Shared spaces should sum to ${red(aCo+bCo)}.`};
+  const label=overall>=80?'Highly Compatible':overall>=65?'Compatible — Good Foundation':overall>=45?'Moderate — Needs Conscious Work':overall>=25?'Challenging':'Fundamental Tensions';
+  const areas=[{area:'Personality (Driver vs Driver)',sc:drSc,note:drSc>=65?`Driver ${aDr} and ${bDr} naturally aligned.`:`Driver ${aDr} vs ${bDr} — core approaches differ; conscious effort needed.`},{area:'Life Path (Conductor vs Conductor)',sc:coSc,note:coSc>=65?`Life paths ${aCo} and ${bCo} move in compatible directions.`:`Life paths ${aCo} and ${bCo} pull differently — mutual respect essential.`},{area:'Cross match',sc:crossSc,note:crossSc>=65?'Your personality naturally supports their life purpose.':'Consciously support rather than compete with each other\'s goals.'}];
+  let h=`<div class="cbig" style="background:${c.bg};border:2px solid ${c.bc};"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:${c.tc};margin-bottom:2px;">${rel.charAt(0).toUpperCase()+rel.slice(1)} · ${aN} + ${bN}</div><div style="font-size:42px;font-weight:700;color:${c.tc};line-height:1;">${overall}%</div><div style="font-size:13px;font-weight:700;color:${c.tc};margin-top:3px;">${label}</div></div>
+  <div class="mar">${areas.map(ar=>{const ac=scC(ar.sc);return`<div class="ma" style="background:${ac.bg};border-color:${ac.bc};"><div class="masc" style="color:${ac.tc};">${ar.sc}%</div><div class="mal" style="color:${ac.tc};">${ar.area}</div></div>`;}).join('')}</div>
+  <div style="padding:9px 12px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;font-size:12px;color:#0E0902;line-height:1.7;margin-bottom:.6rem;"><strong style="font-weight:700;">${aN}:</strong> Driver ${aDr} (${(aDr+'').slice(0,1)}…) · Conductor ${aCo}<br><strong style="font-weight:700;">${bN}:</strong> Driver ${bDr} · Conductor ${bCo}</div>
+  <div class="ib">${areas.map(ar=>{const t=ar.sc>=65?'ia':'ic';return`<div class="ii ${t}"><div class="il ${t==='ia'?'ila':'ilc'}">${ar.area}</div><div class="it">${ar.note}</div></div>`;}).join('')}<div class="ii ii2"><div class="il ili">${rel.charAt(0).toUpperCase()+rel.slice(1)} guidance</div><div class="it">${relTips[rel]||relTips.romantic}</div></div><div class="ii is"><div class="il ils">What to align on</div><div class="it">Shared lucky number: <strong style="font-weight:700;">${red(aDr+bDr)}</strong>. Best shared days: <strong style="font-weight:700;">${DAYS.filter(d=>[aDr,bDr].includes(d.num)).map(d=>d.n+'day').join(', ')||'Wednesday & Friday'}</strong>.</div></div></div>`;
+  document.getElementById('cRes').innerHTML=h;
+}
+
+/* ── COPY SUMMARY ── */
+function copySummary(name,dr,co,py,pm,pd,pres,miss,pw){
+  const text=`Numerology Summary — ${name}
+Driver: ${dr} (${MN[dr]?.s||''}) · Conductor: ${co} (${MN[co]?.s||''})
+Personal Year: ${py} (${PY_INFO[py]?.t||''}) · Personal Month: ${pm} · Personal Day: ${pd}
+Present: ${pres.join(', ')} · Missing: ${miss.join(', ')||'None'}
+Power numbers: ${pw.join(', ')}`;
+  navigator.clipboard.writeText(text).then(()=>{const t=document.getElementById('copyToast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}).catch(()=>alert(text));
+}
+
+function clearRForm(){['rN','rD','rPl','rT','rF','rNms','rAN','rAT'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('rSig').innerText='Signature…';S.G='';S.SUNRISE='no';}
+function editReport(){document.getElementById('rOut').style.display='none';document.getElementById('rForm').style.display='block';}
+
+function genReport(){
+  const rawDob=document.getElementById('rD').value;if(!rawDob){alert('Please enter date of birth.');return;}
+  const dob=S.SUNRISE==='yes'?shiftDate(rawDob):rawDob;
+  const name=document.getElementById('rN').value||'Seeker';
+  const place=document.getElementById('rPl').value,time=document.getElementById('rT').value;
+  const focus=document.getElementById('rF').value,preNums=document.getElementById('rNms').value;
+  const astroN=document.getElementById('rAN').value,astroT=document.getElementById('rAT').value;
+  const sig=document.getElementById('rSig').innerText;
+  const digs=dob.replace(/-/g,'').split('').map(Number);
+  const dr=calcDriver(dob),co=calcCond(dob);
+
+  /* FIX 1 applied: buildC uses ONLY birth digits */
+  const cnts=buildC(digs);
+
+  /* FIX 2 applied: birthday-aware Personal Year */
+  const pyear=calcPY(dob);
+  const pmonth=calcPM(dob);
+  const pday=calcPD(dob);
+
+  const kuaN=S.G?calcKua(rawDob,S.G):null;
+  const pres=[],miss=[];for(let i=1;i<=9;i++){if(cnts[i]>0)pres.push(i);else miss.push(i);}
+
+  /* Driver/Conductor as "suppliers" of missing numbers */
+  const supplied=miss.filter(n=>n===dr||n===co);
+
+  const pw=pow(dr,co,pres);const avo=[];for(let i=1;i<=9;i++)if(score(i,dr,co,pres)<35)avo.push(i);
+  const fri2=[];for(let i=1;i<=9;i++){const sc=score(i,dr,co,pres);if(sc>=65&&sc<80)fri2.push(i);}
+  const conflicts=detectConflicts(pres,dr,co);
+  const journey=JOURNEY[`${dr}-${co}`]||{t:'Balanced Journey',s:'moderate',d:'Standard combination — balanced opportunities for growth.'};
+  const jstatus=JOURNEY_S[journey.s]||JOURNEY_S.moderate;
+  const cycles=calcCycles(rawDob,dr);
+  const pylucky=PY_LUCKY[pyear]||PY_LUCKY[1];
+
+  /* TODAY'S TIP */
+  const todayDow=new Date().getDay();const todayD=DAYS[todayDow];const todaySc=score(todayD.num,dr,co,pres);const todayC=scC(todaySc);
+  const pdInfo=PY_INFO[pday]||PY_INFO[1];const pmInfo=PY_INFO[pmonth]||PY_INFO[1];
+
+  let html=`
+  <div class="rc">
+    <div class="rtag">✦ Core Numbers</div>
+    <div class="rh">${name}${place?' · '+place:''}</div>
+    ${S.SUNRISE==='yes'?`<div style="font-size:10px;color:#7A5C20;font-weight:600;background:#FEF5E8;border:1px solid #C0A060;border-radius:5px;padding:4px 9px;margin-bottom:8px;display:inline-block;">Pre-sunrise birth — all calculations shifted to ${dob}</div>`:''}
+    <div class="dc-row">
+      <div class="dcb"><div class="dcn">${dr}</div><div class="dcl">Driver</div><div class="dcd">${MN[dr]?.s||''}</div></div>
+      <div class="dcb"><div class="dcn">${co}</div><div class="dcl">Conductor</div><div class="dcd">${MN[co]?.d||''}</div></div>
+      <div class="dcb"><div class="dcn">${pyear}</div><div class="dcl">Personal Year</div><div class="dcd">${PY_INFO[pyear]?.t||''}</div></div>
+      ${kuaN?`<div class="dcb"><div class="dcn">${kuaN}</div><div class="dcl">Kua (Solar Yr)</div><div class="dcd">${(KUA_D[kuaN]||{}).g||'West'} Group</div></div>`:''}
+    </div>
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6A5438;margin-bottom:4px;">Birth digits (Lo Shu source)</div>
+    <div class="nr" style="margin-bottom:.75rem;">${digs.filter(d=>d!==0).map(n=>`<span class="nb nbp">${n}</span>`).join('')}</div>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6A5438;margin-bottom:5px;">Life journey — Driver ${dr} with Conductor ${co}</div>
+    <div class="journey-pill ${jstatus.cls}">${jstatus.label} — ${journey.t}</div>
+    <div style="font-size:12px;color:#0E0902;line-height:1.65;margin-top:5px;">${journey.d}</div>
+    <div class="brow" style="margin-top:.9rem;">
+      <button class="btn bc2" onclick="copySummary('${name}',${dr},${co},${pyear},${pmonth},${pday},[${pres}],[${miss}],[${pw}])">Copy Summary</button>
+    </div>
+  </div>
+
+  <div class="rc">
+    <div class="rtag">✦ Today · This Month · This Year</div>
+    <div class="rh">Your Timing Dashboard</div>
+    <div class="timing-dash">
+      <div class="td-box" style="background:${todayC.bg};border-color:${todayC.bc};">
+        <div class="td-num" style="color:${todayC.tc};">${pday}</div>
+        <div class="td-label" style="color:${todayC.tc};">Personal Day</div>
+        <div class="td-sub" style="color:${todayC.tc};">${pdInfo.t}</div>
+      </div>
+      <div class="td-box" style="background:${scC(score(pmonth,dr,co,pres)).bg};border-color:${scC(score(pmonth,dr,co,pres)).bc};">
+        <div class="td-num" style="color:${scC(score(pmonth,dr,co,pres)).tc};">${pmonth}</div>
+        <div class="td-label" style="color:${scC(score(pmonth,dr,co,pres)).tc};">Personal Month</div>
+        <div class="td-sub" style="color:${scC(score(pmonth,dr,co,pres)).tc};">${pmInfo.t}</div>
+      </div>
+      <div class="td-box" style="background:${scC(score(pyear,dr,co,pres)).bg};border-color:${scC(score(pyear,dr,co,pres)).bc};">
+        <div class="td-num" style="color:${scC(score(pyear,dr,co,pres)).tc};">${pyear}</div>
+        <div class="td-label" style="color:${scC(score(pyear,dr,co,pres)).tc};">Personal Year</div>
+        <div class="td-sub" style="color:${scC(score(pyear,dr,co,pres)).tc};">${PY_INFO[pyear]?.t||''}</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-today">${todayD.n}day · ${todayD.pl} rules today · ${scL(todaySc)} for you</div>
+      <div class="tip-body"><strong style="font-weight:700;">Best actions today:</strong> ${todayD.act}<br><strong style="font-weight:700;">Personal Day ${pday}:</strong> ${pdInfo.d} <strong style="font-weight:700;">Personal Month ${pmonth}:</strong> ${pmInfo.d}<br><strong style="font-weight:700;">Wear today:</strong> ${todayD.lk} · <strong style="font-weight:700;">Mantra:</strong> ${todayD.mt}</div>
+    </div>
+  </div>`;
+
+  if(conflicts.length){html+=`<div class="rc"><div class="rtag">⚠ Number Conflicts Detected</div><div class="rh">Anti-Number Harmony Remedies</div><div style="font-size:12px;color:#2A1A08;margin-bottom:.75rem;line-height:1.65;">These number combinations create internal tension regardless of missing numbers. Specific balancing practices are required.</div><div class="ib">${conflicts.map(c=>`<div class="ii iw"><div class="il ilw">${c.title}</div><div class="it">${c.desc}<br><br><strong style="font-weight:700;">Harmony remedy:</strong> ${c.remedy}</div></div>`).join('')}</div></div>`;}
+
+  html+=`
+  <div class="rc">
+    <div class="rtag">✦ Lo Shu Grid</div>
+    <div class="rh">Your Magic Square</div>
+    <div style="font-size:10px;color:#5A4228;background:#F4EFE6;border-radius:5px;padding:4px 9px;margin-bottom:8px;display:inline-block;">Grid counts from birth date digits only (standard Lo Shu method)</div>
+    <div class="go">${renderGrid(cnts)}</div>
+    <div class="g2" style="margin-top:.5rem;">
+      <div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6A5438;margin-bottom:4px;">Present in birth digits</div><div class="nr">${pres.map(n=>`<span class="nb nbp">${n}${'·'.repeat(Math.min(cnts[n],3))}</span>`).join('')}</div></div>
+      <div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6A5438;margin-bottom:4px;">Missing</div><div class="nr">${miss.length?miss.map(n=>`<span class="nb ${supplied.includes(n)?'nbs':'nbm'}">${n}</span>`).join(''):'<span style="font-size:11px;color:#1A4808;font-weight:600;">All present — rare!</span>'}</div></div>
+    </div>
+    ${supplied.length?`<div style="margin-top:.6rem;padding:7px 10px;background:#E8F0FE;border:1.5px solid #2A60B0;border-radius:6px;font-size:11px;color:#0E0902;line-height:1.65;"><strong style="font-weight:700;">Supplied by Driver/Conductor:</strong> ${supplied.map(n=>`${n} (${MN[n].s}) — ${n===dr?'your Driver supplies this energy':'your Conductor supplies this energy'}`).join(', ')}. Though missing from birth digits, the energy is partially available through your core numbers.</div>`:''}
+    ${pres.filter(n=>cnts[n]>=2).length?`<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6A5438;margin-top:.75rem;margin-bottom:4px;">Number intensity (repeating)</div><div style="display:flex;flex-direction:column;gap:3px;">${pres.filter(n=>cnts[n]>=2).map(n=>{const d=(INTENSITY[n]||{})[Math.min(cnts[n],4)]||'';const c=cnts[n]===2?{bg:'#D8F0C0',tc:'#0A2808'}:cnts[n]===3?{bg:'#FEF0C0',tc:'#4A2808'}:{bg:'#FEE0E0',tc:'#580808'};return`<div style="display:flex;align-items:center;gap:7px;"><span style="background:${c.bg};color:${c.tc};border:1px solid ${c.tc}30;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;flex-shrink:0;">×${cnts[n]} ${n}</span><span style="font-size:11px;color:#5A4228;">${d}</span></div>`;}).join('')}</div>`:''}
+  </div>
+
+  <div class="rc">
+    <div class="rtag">✦ Number Matrix</div>
+    <div class="rh">Which Numbers Work For You</div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.5rem;">
+      <span class="tp" style="background:#1A1208;color:#F4EFE6;border-color:#1A1208;">✦ Power</span>
+      <span class="tp" style="background:#D8F0C0;color:#0A2808;border-color:#4A7818;">Friend</span>
+      <span class="tp" style="background:#ECEAE4;color:#2A2018;border-color:#9A8868;">Neutral</span>
+      <span class="tp" style="background:#FEF0C0;color:#4A2808;border-color:#B89010;">Caution</span>
+      <span class="tp" style="background:#FEE0E0;color:#580808;border-color:#B02828;">Avoid</span>
+    </div>
+    <div class="mg">${Array.from({length:9},(_,i)=>{const n=i+1,sc=score(n,dr,co,pres);const cl=sc>=80?'pw':sc>=65?'fr':sc>=45?'nu':sc>=25?'ca':'av';const lb=sc>=80?'Power':sc>=65?'Friend':sc>=45?'Neutral':sc>=25?'Caution':'Avoid';return`<div class="mc ${cl}"><div class="mcn">${n}</div><div class="mcl">${lb}</div></div>`;}).join('')}</div>
+    <div class="ib" style="margin-top:.75rem;">
+      <div class="ii is"><div class="il ils">Power numbers — use everywhere</div><div class="it">${pw.map(n=>`<strong style="font-weight:700;">${n} (${MN[n].s})</strong>`).join(', ')||'Moderate alignment across all numbers'}. Use as reduced sum for phone, flat, vehicle, bank, business name, and key dates.</div></div>
+      <div class="ii ia"><div class="il ila">Friendly numbers — safe choices</div><div class="it">${fri2.map(n=>`${n} (${MN[n].s})`).join(', ')||'See power numbers'}.</div></div>
+      <div class="ii ic"><div class="il ilc">Avoid numbers — reduce from your life</div><div class="it">${avo.map(n=>`<strong style="font-weight:700;">${n} (${MN[n].s})</strong>`).join(', ')||'No strong avoidances — chart is balanced'}.</div></div>
+    </div>
+  </div>`;
+
+  if(preNums.trim()){
+    const parts=preNums.split(',').map(s=>s.trim()).filter(Boolean);
+    html+=`<div class="rc"><div class="rtag">✦ Your Submitted Numbers</div><div class="rh">Instant Analysis</div>${parts.map(p=>{const hasL=/[A-Za-z]/.test(p.replace(/\s/g,''));const tp=hasL&&!/\d/.test(p)?'biz':S.CT||'phone';return checkerCard(p,tp,dr,co,pres);}).join('<div style="height:6px;"></div>')}</div>`;
+  }
+
+  html+=`<div class="rc"><div class="rtag">✦ 7-Day Decision Guide</div><div class="rh">Tap Any Day for Best Actions</div><div style="font-size:12px;color:#2A1A08;margin-bottom:.5rem;line-height:1.6;">All 7 days shown. Tap to expand. Today marked. Filled dot = favorable for your chart.</div><div id="days7-wrap"></div></div>`;
+  html+=`<div class="rc"><div class="rtag">✦ Life Decision Compass</div><div class="rh">Prescriptive Choices — Do This, Not That</div>${choiceGuides(dr,co,pres)}</div>`;
+
+  const curAge=new Date().getFullYear()-parseInt(rawDob.split('-')[0]);
+  html+=`<div class="rc"><div class="rtag">✦ Life Timeline — Three Cycles</div><div class="rh">Where You Are in Your Journey</div>
+    <div style="font-size:12px;color:#2A1A08;margin-bottom:.9rem;line-height:1.65;">Your life unfolds in three 27-year cycles. You are currently <strong style="font-weight:700;">age ${curAge}</strong>.</div>
+    <div class="timeline">${cycles.map(cy=>{const isCur=cy.active;return`<div class="tl-cycle ${isCur?'tl-active':cy.done?'tl-done':'tl-future'}"><div class="tl-bar"></div><div class="tl-content"><div class="tl-year">${cy.range}${isCur?' · Current cycle':''}</div><div class="tl-title" style="color:${isCur?'#1A1208':'#5A4228'};">Cycle ${cycles.indexOf(cy)+1} — Number ${cy.n} · ${(cy.planet||{}).n||''}</div><div class="tl-desc" style="color:${isCur?'#0E0902':'#7A6848'}">${(cy.planet||{}).d||''} ${isCur?'<br><strong style="font-weight:700;">You are in this cycle now.</strong> These themes are your primary curriculum.':cy.done?'This cycle is complete — its lessons are integrated into who you are.':'This cycle begins later in life. Its themes will emerge when the time arrives.'}</div></div></div>`;}).join('')}</div>
+    <div style="margin-top:.75rem;padding:9px 11px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;font-size:11px;color:#0E0902;line-height:1.65;"><strong style="font-weight:700;">Personal Year ${pyear} within your active cycle:</strong> ${PY_INFO[pyear]?.d||''}</div>
+  </div>`;
+
+  const cd=CAR[dr],cc=CAR[co];
+  html+=`<div class="rc"><div class="rtag">✦ Career & Life Path</div><div class="rh">What Your Numbers Say About Work</div><div class="ib">
+    <div class="ii is"><div class="il ils">Natural archetype (Driver ${dr})</div><div class="it"><strong style="font-weight:700;">${cd.st}</strong><br>Best roles: ${cd.r.join(' · ')}<br>Sectors: ${cd.sec.join(', ')}<br>Avoid: ${cd.av}</div></div>
+    <div class="ii ia"><div class="il ila">Life purpose direction (Conductor ${co})</div><div class="it">${cc.st}<br>Purpose-aligned: ${cc.r.slice(0,3).join(' · ')}</div></div>
+    ${cnts[1]>0&&cnts[8]>0?'<div class="ii is"><div class="il ils">Wealth axis active (1+8)</div><div class="it">Both present in birth digits — strong material success axis in your chart.</div></div>':''}
+    <div class="ii ii2"><div class="il ili">Career timing</div><div class="it">Year 1 — launch. Year 5 — major pivots. Year 8 — peak recognition and gains. Year 9 — complete and transition.</div></div>
+  </div></div>`;
+
+  if(kuaN){const kuaYr=kuaYear(rawDob);const origYr=parseInt(rawDob.split('-')[0]);const corrected=kuaYr!==origYr;html+=`<div class="rc"><div class="rtag">✦ Kua ${kuaN} · Feng Shui Directions</div><div class="rh">${(KUA_D[kuaN]||{}).g||'West'} Group · ${(KUA_D[kuaN]||{}).el||'Earth'} Element</div>${corrected?`<div style="font-size:10px;color:#7A5C20;font-weight:600;background:#FEF5E8;border:1px solid #C0A060;border-radius:5px;padding:4px 9px;margin-bottom:8px;display:inline-block;">Solar Year corrected: using ${kuaYr} instead of ${origYr}</div>`:''}${buildKua(kuaN)}</div>`;}
+
+  const planes=[{n:'Mind (4·9·2)',nums:[4,9,2]},{n:'Soul (3·5·7)',nums:[3,5,7]},{n:'Physical (8·1·6)',nums:[8,1,6]},{n:'Action (4·3·8)',nums:[4,3,8]},{n:'Will (9·5·1)',nums:[9,5,1]},{n:'Result (2·7·6)',nums:[2,7,6]}];
+  const slMap={strong:'pss',moderate:'psm',developing:'psd',absent:'psa'};
+  html+=`<div class="rc"><div class="rtag">✦ Nine Planes Strength Map</div><div class="rh">Where Your Energy Is Strong vs Weak</div><div class="pg">${planes.map(p=>{const s=plStr(p.nums,cnts);const nd=p.nums.map(n=>`<span style="font-weight:${cnts[n]>0?700:400};color:${cnts[n]>0?'#0E0902':'#A89878'};">${n}</span>`).join(' · ');return`<div class="pb2"><div class="pln">${p.n}</div><div style="font-size:11px;margin-bottom:3px;">${nd}</div><span class="ps2 ${slMap[s]}">${s.charAt(0).toUpperCase()+s.slice(1)}</span><div class="pt">${(PLT[p.n]||{})[s]||''}</div></div>`;}).join('')}</div></div>`;
+
+  html+=`<div class="rc"><div class="rtag">✦ Grid Arrows</div><div class="rh">Complete & Missing Lines</div><div class="ib">${arrowBlocks(cnts).map(a=>`<div class="ii ${a.t==='a'?'ia':'ic'}"><div class="il ${a.t==='a'?'ila':'ilc'}">${a.l}</div><div class="it">${a.tx}</div></div>`).join('')}</div></div>`;
+
+  html+=`<div class="rc"><div class="rtag">✦ Planetary Remedies</div><div class="rh">${miss.length===0?'All Numbers Present — Complete Chart':`Remedies for ${miss.length} Missing Number${miss.length>1?'s':''}`}</div><div style="font-size:12px;color:#2A1A08;margin-bottom:.6rem;line-height:1.65;">40 days of consistent practice creates measurable energetic shift.</div>`;
+  if(miss.length===0){html+=`<div style="font-size:12px;color:#2A1A08;font-style:italic;line-height:1.65;">All nine numbers present. Maintain with: morning Gayatri Mantra (108x), 20 min daily meditation, weekly nature time, monthly service.</div>`;}
+  else{const truelyMissing=miss.filter(n=>!supplied.includes(n));const suppliedN=miss.filter(n=>supplied.includes(n));if(suppliedN.length){html+=`<div style="font-size:11px;color:#082878;background:#E8F0FE;border:1.5px solid #2A60B0;border-radius:6px;padding:7px 10px;margin-bottom:8px;">${suppliedN.map(n=>`<strong style="font-weight:700;">${n} (${MN[n].s})</strong> is missing from birth digits but supplied by your ${n===dr?'Driver':'Conductor'} — apply light remedies for best alignment.`).join('<br>')}</div>`;}
+  miss.forEach(n=>{const r=REM[n];if(!r)return;const pc=PC[n],pb=PBG[n];const isSupplied=supplied.includes(n);html+=`<div class="rh2"><div class="psq" style="background:${pb};border-color:${pc};color:${pc};">${n}</div><div><div style="font-size:13px;font-weight:700;color:#0E0902;">${MN[n].n} — <span style="color:${pc};">${r.pl}</span>${isSupplied?` <span style="font-size:10px;color:#082878;font-weight:600;">(supplied by ${n===dr?'Driver':'Conductor'})</span>`:''}</div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6A5438;">Day: ${r.day} · Color: ${r.col}</div></div></div><div style="font-size:11px;font-weight:700;background:${pb};border-left:3px solid ${pc};padding:5px 9px;border-radius:0 5px 5px 0;margin-bottom:5px;color:${pc};">${r.mt}</div><div class="rcs"><div class="rcc"><div class="rct">Lifestyle</div>${r.L.map(i=>`<div class="ri">${i}</div>`).join('')}</div><div class="rcc"><div class="rct">Donation & seva</div>${r.D.map(i=>`<div class="ri">${i}</div>`).join('')}</div><div class="rcc"><div class="rct">Color therapy</div>${r.W.map(i=>`<div class="ri">${i}</div>`).join('')}</div><div class="rcc"><div class="rct">Crystal support</div>${r.C.map(i=>`<div class="ri">${i}</div>`).join('')}</div></div>`;});}
+  html+=`</div>`;
+
+  html+=`<div class="rc"><div class="rtag">✦ Personal Year ${pyear} — Lucky Guide</div><div class="rh">${pylucky.t} · ${pylucky.d}</div>
+    <div class="lucky-grid">
+      <div class="lucky-item"><div class="lucky-label">Lucky Colors</div><div class="lucky-value">${pylucky.col}</div></div>
+      <div class="lucky-item"><div class="lucky-label">What to Wear</div><div class="lucky-value">${pylucky.wear.split('—')[0].trim()}</div></div>
+      <div class="lucky-item"><div class="lucky-label">Lucky Items</div><div class="lucky-value">${pylucky.item.split(';')[0]}</div></div>
+      <div class="lucky-item"><div class="lucky-label">Lucky Foods</div><div class="lucky-value">${pylucky.food.split(',')[0]}</div></div>
+    </div>
+    <div style="margin-top:.6rem;padding:8px 11px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;font-size:11px;color:#0E0902;line-height:1.65;"><strong style="font-weight:700;">Avoid this year:</strong> ${pylucky.avoid}</div>
+  </div>`;
+
+  const dom=Object.entries(cnts).filter(([k,v])=>v>=2).map(([k])=>parseInt(k));
+  const golden=cnts[4]>0&&cnts[5]>0&&cnts[6]>0,silver=cnts[2]>0&&cnts[5]>0&&cnts[8]>0;
+  const blocks=[{t:'s',l:'Core essence',tx:`Driver ${dr}: ${MN[dr]?.s||''}. Conductor ${co}: ${MN[co]?.d||''}. Journey: ${journey.t} — ${journey.d}`},{t:'a',l:`Personal Year ${pyear} — ${PY_INFO[pyear]?.t||''}`,tx:PY_INFO[pyear]?.d||''}];
+  if(dom.length)blocks.push({t:'s',l:'Dominant energies',tx:`${dom.map(n=>n+' ('+MN[n].s+')').join(', ')} appear multiple times — amplified. Channel consciously.`});
+  if(miss.length)blocks.push({t:'c',l:'Life lessons (missing numbers)',tx:`Missing from birth digits: ${miss.map(n=>n+' ('+MN[n].s+')').join(', ')}. Apply remedies for 40 consecutive days.${supplied.length?' '+supplied.map(n=>n+' is partially supplied by your '+(n===dr?'Driver':'Conductor')+'.').join(' '):''}`});
+  if(golden)blocks.push({t:'a',l:'Golden Yog active (4-5-6)',tx:'Fame, leadership recognition, and enduring success strongly indicated.'});
+  if(silver)blocks.push({t:'a',l:'Silver Yog active (2-5-8)',tx:'Financial stability and material abundance strongly supported.'});
+  if(focus)blocks.push({t:'i',l:'For your focus: '+focus,tx:`Driver ${dr} energy — ${MN[dr]?.s||''}. Personal Year ${pyear}: ${PY_INFO[pyear]?.d||''} Personal Month ${pmonth}: ${pmInfo.d} Best action days: ${DAYS.filter(d=>score(d.num,dr,co,pres)>=65).map(d=>d.n+'day').join(', ')||'see day guide'}.`});
+  blocks.push({t:'s',l:'Your life compass',tx:`Check every number before you commit. Act on your strongest days. Wear your Personal Year color on its ruling day. Address one missing number at a time with 40 days of its remedy. Your numbers are not your fate — they are your operating manual.`});
+  html+=`<div class="rc"><div class="rtag">✦ Holistic Reading</div><div class="rh">Personal Year ${pyear} — ${PY_INFO[pyear]?.t||''}</div><div class="ib">${blocks.map(b=>{const cls=b.t==='s'?'is':b.t==='c'?'ic':b.t==='a'?'ia':'ii2';const lc=b.t==='s'?'ils':b.t==='c'?'ilc':b.t==='a'?'ila':'ili';return`<div class="ii ${cls}"><div class="il ${lc}">${b.l}</div><div class="it">${b.tx}</div></div>`;}).join('')}</div></div>`;
+
+  html+=`<div class="rc"><div class="sig-area"><div><div style="font-size:9px;color:#7A5C20;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:2px;">Prepared for</div><div style="font-size:14px;font-weight:700;">${name}${place?' · '+place:''}</div><div style="font-size:11px;color:#5A4228;">Born ${rawDob}${time?' at '+time:''}</div>${focus?`<div style="font-size:10px;color:#5A4228;">Focus: ${focus}</div>`:''}</div><div style="text-align:right;"><div style="font-size:9px;color:#7A5C20;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:2px;">Analysis by</div><div style="font-size:16px;font-style:italic;">${(astroN&&sig!=='Signature…')?sig:(astroN||'—')}</div><div style="font-size:9px;color:#7A5C20;text-transform:uppercase;letter-spacing:1px;font-weight:700;">${astroT||'Numerological Practitioner'}</div></div></div></div>`;
+
+  html+=`<div class="export-row brow" style="margin-bottom:1rem;"><button class="btn be" onclick="openExp()">⎙ Export Report</button><button class="btn bs" onclick="editReport()">← Edit</button></div>`;
+  html+=`<div class="disclaimer">This report is based on numerological systems and is provided for guidance and reflection only. It does not constitute medical, legal, financial, or psychological advice. Always exercise your own judgment and consult qualified professionals for important decisions.</div>`;
+
+  const rOut=document.getElementById('rOut');rOut.innerHTML=html;rOut.style.display='block';
+  document.getElementById('rForm').style.display='none';
+  S.selDay=new Date().getDay();
+  setTimeout(()=>renderDays7(dr,co,pres),50);window.scrollTo(0,0);
+}
+
+function openExp(){document.getElementById('expOverlay').classList.add('show');}
+function closeExp(){document.getElementById('expOverlay').classList.remove('show');document.getElementById('expStatus').textContent='';}
+function doPrint(){closeExp();setTimeout(()=>window.print(),100);}
+function doImgExport(){
+  const status=document.getElementById('expStatus');status.textContent='Rendering image…';
+  setTimeout(()=>{
+    try{
+      const report=document.getElementById('rOut');if(!report){status.textContent='No report found.';return;}
+      const W=700,scale=2;const cards=Array.from(report.querySelectorAll('.rc'));
+      let totalH=60;cards.forEach(()=>{totalH+=260;});
+      const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=totalH*scale;
+      const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+      ctx.fillStyle='#F4EFE6';ctx.fillRect(0,0,W,totalH);
+      let y=20;
+      cards.forEach(card=>{
+        const lines=[];const seen=new Set();
+        function walk(n){if(n.nodeType===3){const t=n.textContent.replace(/\s+/g,' ').trim();if(t&&!seen.has(t)&&t.length>1){seen.add(t);lines.push({t,tag:n.parentElement?.className||'',el:n.parentElement?.tagName||'DIV'});}}else if(n.nodeType===1){const tn=n.tagName;if(['SCRIPT','STYLE','BUTTON'].includes(tn))return;Array.from(n.childNodes).forEach(walk);}}
+        walk(card);
+        let ey=y+14;const maxW=W-64;
+        lines.forEach(l=>{const isTag=l.tag?.includes('rtag');const isH=l.tag?.includes('rh')&&!l.tag?.includes('rh2');
+          ctx.font=isTag?`700 9px Inter,sans-serif`:isH?`700 14px Inter,sans-serif`:`400 11px Inter,sans-serif`;
+          ctx.fillStyle=isTag?'#7A5C20':isH?'#0E0902':'#2A1A08';
+          const words=l.t.split(' ');let ln='';
+          words.forEach(w=>{const test=ln+(ln?' ':'')+w;if(ctx.measureText(test).width>maxW&&ln){ctx.fillText(ln,36,ey);ey+=isH?17:13;ln=w;}else ln=test;});
+          if(ln){ctx.fillText(ln,36,ey);ey+=isH?18:14;}
+        });
+        ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#1A1208';ctx.lineWidth=1.5;
+        const ch=Math.max(ey-y+10,40);
+        ctx.beginPath();
+        if(ctx.roundRect){ctx.roundRect(20,y,W-40,ch,6);}else{ctx.rect(20,y,W-40,ch);}
+        ctx.fill();ctx.stroke();
+        ey=y+14;
+        lines.forEach(l=>{const isTag=l.tag?.includes('rtag');const isH=l.tag?.includes('rh')&&!l.tag?.includes('rh2');
+          ctx.font=isTag?`700 9px Inter,sans-serif`:isH?`700 14px Inter,sans-serif`:`400 11px Inter,sans-serif`;
+          ctx.fillStyle=isTag?'#7A5C20':isH?'#0E0902':'#2A1A08';
+          const words=l.t.split(' ');let ln='';
+          words.forEach(w=>{const test=ln+(ln?' ':'')+w;if(ctx.measureText(test).width>maxW&&ln){ctx.fillText(ln,36,ey);ey+=isH?17:13;ln=w;}else ln=test;});
+          if(ln){ctx.fillText(ln,36,ey);ey+=isH?18:14;}
+        });
+        y=ey+20;
+      });
+      const finalH=y+20;
+      const out=document.createElement('canvas');out.width=W*scale;out.height=finalH*scale;
+      const ctx2=out.getContext('2d');ctx2.drawImage(canvas,0,0,W*scale,finalH*scale,0,0,W*scale,finalH*scale);
+      const url=out.toDataURL('image/png');
+      const a=document.createElement('a');a.href=url;a.download='numerology-report.png';document.body.appendChild(a);a.click();document.body.removeChild(a);
+      status.textContent='Downloaded. For full styled fidelity, use Save as PDF.';setTimeout(closeExp,2000);
+    }catch(e){status.textContent='PNG failed: '+e.message+'. Use PDF instead.';}
+  },120);
+}
+</script>
