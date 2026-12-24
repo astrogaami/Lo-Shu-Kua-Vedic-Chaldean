@@ -1,4 +1,8 @@
-
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numerology Suite Pro</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -340,7 +344,7 @@ const INTENSITY={1:{1:'Some leadership.',2:'Strong willpower and independence.',
 const DAYS=[{n:'Sun',pl:'Sun',num:1,c:'#B85808',bg:'#FEF0D8',lk:'Red/Orange',act:'Leadership calls · authority decisions · new ventures · approach seniors',mt:'Om Suryaya Namaha'},{n:'Mon',pl:'Moon',num:2,c:'#1050A0',bg:'#E0ECFC',lk:'White/Silver',act:'Emotional talks · family matters · creative work · nurturing conversations',mt:'Om Chandraya Namaha'},{n:'Tue',pl:'Mars',num:9,c:'#901808',bg:'#FEE8E0',lk:'Red/Coral',act:'Bold action · physical starts · competitive moves · dispute resolution',mt:'Om Mangalaya Namaha'},{n:'Wed',pl:'Mercury',num:5,c:'#106830',bg:'#D8F5E8',lk:'Green',act:'Sign contracts · negotiations · travel · networking · education',mt:'Om Budhaya Namaha'},{n:'Thu',pl:'Jupiter',num:3,c:'#887808',bg:'#FEFAD8',lk:'Yellow/Gold',act:'Investments · expansion · legal matters · spiritual work · teaching',mt:'Om Gurave Namaha'},{n:'Fri',pl:'Venus',num:6,c:'#880850',bg:'#FEE8F0',lk:'White/Pink',act:'Relationships · luxury purchases · social events · art · beauty',mt:'Om Shukraya Namaha'},{n:'Sat',pl:'Saturn',num:8,c:'#202020',bg:'#E8E8E8',lk:'Black/Navy',act:'Property · long-term planning · real estate · discipline · hard tasks',mt:'Om Shanaye Namaha'}];
 const CB={1:{1:100,2:85,3:85,4:50,5:85,6:65,7:45,8:85,9:85},2:{1:85,2:100,3:85,4:65,5:80,6:85,7:65,8:40,9:40},3:{1:85,2:85,3:100,4:40,5:85,6:85,7:40,8:40,9:85},4:{1:65,2:75,3:40,4:100,5:60,6:80,7:85,8:65,9:40},5:{1:85,2:80,3:85,4:60,5:100,6:85,7:60,8:80,9:85},6:{1:65,2:85,3:85,4:80,5:85,6:100,7:80,8:85,9:60},7:{1:45,2:65,3:40,4:85,5:60,6:80,7:100,8:40,9:20},8:{1:85,2:40,3:40,4:65,5:80,6:85,7:40,8:100,9:20},9:{1:85,2:40,3:85,4:40,5:85,6:60,7:20,8:20,9:100}};
 const CAR={1:{r:['Entrepreneur','CEO','Politician','Military Officer'],st:'Solo leadership suits you. You need autonomy.',sec:['Government','Self-employment','Sports'],av:'Constant approval-seeking'},2:{r:['Counselor','HR Manager','Mediator','Nurse'],st:'Supportive cooperative environments energize you.',sec:['Healthcare','Education','NGO'],av:'Highly competitive lone-wolf roles'},3:{r:['Writer','Marketer','Actor','Speaker'],st:'Communication and creativity are your core gifts.',sec:['Media','Advertising','Entertainment'],av:'Repetitive data work without interaction'},4:{r:['Engineer','Accountant','Project Manager','Architect'],st:'You build systems that last.',sec:['Construction','Finance','Law'],av:'Chaotic undefined environments'},5:{r:['Sales Professional','Journalist','Digital Marketer','Startup Founder'],st:'Change, variety, and freedom are essential.',sec:['Travel','Media','Technology'],av:'Monotonous rigid structures'},6:{r:['Doctor','Interior Designer','Teacher','Chef'],st:'Service and beauty are your currency.',sec:['Healthcare','Design','Hospitality'],av:'Cold purely transactional industries'},7:{r:['Researcher','Data Scientist','Astrologer','Investigator'],st:'Depth over breadth. Research are your strengths.',sec:['Research','Academia','Spirituality'],av:'High-pressure sales environments'},8:{r:['Business Owner','Investment Banker','Real Estate Developer','CEO'],st:'Built for high-stakes material success.',sec:['Finance','Real Estate','Corporate Leadership'],av:'Roles without growth or upside'},9:{r:['Social Worker','Doctor','Spiritual Leader','Artist'],st:'Driven by purpose beyond profit.',sec:['NGO','Healthcare','Arts'],av:'Purely profit-driven roles'}};
-const KUA_D={1:{g:'East',el:'Water',co:'Blue/Black',good:{S:'Sheng Chi — Success',N:'Tien Yi — Health',SE:'Nien Yen — Relationships',E:'Fu Wei — Growth'},bad:{W:'Wu Gui',NW:'Liu Sha',NE:'Chueh Ming',SW:'Ho Hai'}},2:{g:'West',el:'Earth',co:'Yellow/Brown',good:{NE:'Sheng Chi',W:'Tien Yi',NW:'Nien Yen',SW:'Fu Wei'},bad:{E:'Wu Gui',SE:'Liu Sha',S:'Chueh Ming',N:'Ho Hai'}},3:{g:'East',el:'Wood',co:'Green',good:{N:'Sheng Chi',S:'Tien Yi',E:'Nien Yen',SE:'Fu Wei'},bad:{SW:'Wu Gui',NE:'Liu Sha',W:'Chueh Ming',NW:'Ho Hai'}},4:{g:'East',el:'Wood',co:'Green',good:{S:'Sheng Chi',N:'Tien Yi',SE:'Nien Yen',E:'Fu Wei'},bad:{NW:'Wu Gui',W:'Liu Sha',SW:'Chueh Ming',NE:'Ho Hai'}},5:{g:'West',el:'Earth',co:'Yellow'},6:{g:'West',el:'Metal',co:'White/Silver',good:{W:'Sheng Chi',NE:'Tien Yi',SW:'Nien Yen',NW:'Fu Wei'},bad:{SE:'Wu Gui',E:'Liu Sha',N:'Chueh Ming',S:'Ho Hai'}},7:{g:'West',el:'Metal',co:'White/Gold',good:{NW:'Sheng Chi',SW:'Tien Yi',NE:'Nien Yen',W:'Fu Wei'},bad:{E:'Wu Gui',SE:'Liu Sha',S:'Chueh Ming',N:'Ho Hai'}},8:{g:'West',el:'Earth',co:'Yellow/Beige',good:{NE:'Sheng Chi',NW:'Tien Yi',W:'Nien Yen',SW:'Fu Wei'},bad:{S:'Wu Gui',N:'Liu Sha',SE:'Chueh Ming',E:'Ho Hai'}},9:{g:'East',el:'Fire',co:'Red/Purple',good:{E:'Sheng Chi',SE:'Tien Yi',S:'Nien Yen',N:'Fu Wei'},bad:{NE:'Wu Gui',SW:'Liu Sha',NW:'Chueh Ming',W:'Ho Hai'}}};
+const KUA_D={1:{g:'East',el:'Water',co:'Blue/Black',good:{SE:'Sheng Chi — Success',E:'Tien Yi — Health',S:'Nien Yen — Relationships',N:'Fu Wei — Growth'},bad:{W:'Ho Hai',NE:'Wu Gui',NW:'Liu Sha',SW:'Chueh Ming'}},2:{g:'West',el:'Earth',co:'Yellow/Brown',good:{NE:'Sheng Chi — Success',W:'Tien Yi — Health',NW:'Nien Yen — Relationships',SW:'Fu Wei — Growth'},bad:{E:'Ho Hai',SE:'Wu Gui',S:'Liu Sha',N:'Chueh Ming'}},3:{g:'East',el:'Wood',co:'Green',good:{S:'Sheng Chi — Success',N:'Tien Yi — Health',SE:'Nien Yen — Relationships',E:'Fu Wei — Growth'},bad:{SW:'Ho Hai',NW:'Wu Gui',NE:'Liu Sha',W:'Chueh Ming'}},4:{g:'East',el:'Wood',co:'Green',good:{N:'Sheng Chi — Success',S:'Tien Yi — Health',E:'Nien Yen — Relationships',SE:'Fu Wei — Growth'},bad:{NW:'Ho Hai',SW:'Wu Gui',W:'Liu Sha',NE:'Chueh Ming'}},5:{g:'West',el:'Earth',co:'Yellow'},6:{g:'West',el:'Metal',co:'White/Silver',good:{W:'Sheng Chi — Success',NE:'Tien Yi — Health',SW:'Nien Yen — Relationships',NW:'Fu Wei — Growth'},bad:{SE:'Ho Hai',E:'Wu Gui',N:'Liu Sha',S:'Chueh Ming'}},7:{g:'West',el:'Metal',co:'White/Gold',good:{NW:'Sheng Chi — Success',SW:'Tien Yi — Health',NE:'Nien Yen — Relationships',W:'Fu Wei — Growth'},bad:{N:'Ho Hai',S:'Wu Gui',SE:'Liu Sha',E:'Chueh Ming'}},8:{g:'West',el:'Earth',co:'Yellow/Beige',good:{SW:'Sheng Chi — Success',NW:'Tien Yi — Health',W:'Nien Yen — Relationships',NE:'Fu Wei — Growth'},bad:{S:'Ho Hai',N:'Wu Gui',E:'Liu Sha',SE:'Chueh Ming'}},9:{g:'East',el:'Fire',co:'Red/Purple',good:{E:'Sheng Chi — Success',SE:'Tien Yi — Health',N:'Nien Yen — Relationships',S:'Fu Wei — Growth'},bad:{NE:'Ho Hai',W:'Wu Gui',SW:'Liu Sha',NW:'Chueh Ming'}}};
 const DF={N:'North',S:'South',E:'East',W:'West',NE:'NE',NW:'NW',SE:'SE',SW:'SW'};
 const REM={1:{pl:'Sun',day:'Sunday',col:'Red/Orange',mt:'Om Suryaya Namaha — 108x at sunrise',L:['Wake before sunrise, offer water facing East','Surya Namaskar 12 rounds daily','First meal within 1 hour of sunrise'],D:['Wheat, jaggery, red cloth on Sundays','Feed cows; support father figures'],W:['Red or saffron Sundays; red thread right wrist'],C:['Ruby or Red Garnet in gold setting']},2:{pl:'Moon',day:'Monday',col:'White/Silver',mt:'Om Chandraya Namaha — 108x Mondays',L:['Drink from silver vessel daily','Meditate in moonlight on full moon','Emotional journaling before sleep'],D:['White rice, milk, cloth on Mondays','Feed birds; support mothers'],W:['White or cream Mondays; silver bracelet'],C:['Pearl or Moonstone in silver']},3:{pl:'Jupiter',day:'Thursday',col:'Yellow/Gold',mt:'Om Gurave Namaha — 108x Thursdays',L:['Study a wisdom text weekly','Verbal gratitude each morning','Actively seek a mentor'],D:['Yellow items, turmeric, books Thursdays','Donate to education'],W:['Yellow or gold Thursdays'],C:['Yellow Sapphire or Citrine in gold']},4:{pl:'Rahu',day:'Saturday',col:'Dark Blue/Grey',mt:'Om Rahave Namaha — 108x Saturdays',L:['Walk barefoot on grass 15 min daily','One non-negotiable daily routine','Avoid shortcuts and impulsive decisions'],D:['Black sesame, mustard oil Saturdays','Feed dogs and crows'],W:['Dark blue or grey Saturdays'],C:['Hessonite (Gomed) in silver']},5:{pl:'Mercury',day:'Wednesday',col:'Green',mt:'Om Budhaya Namaha — 108x Wednesdays',L:['Read or write 20 min daily','Alternate nostril pranayama daily','Meaningful debate or conversation'],D:['Green vegetables, books Wednesdays','Donate to schools'],W:['Green on Wednesdays'],C:['Emerald or Green Tourmaline in gold']},6:{pl:'Venus',day:'Friday',col:'White/Pink',mt:'Om Shukraya Namaha — 108x Fridays',L:['Keep home clean, fragrant, beautiful','Practice creative art daily','Appreciate and support women'],D:['White sweets, flowers to women Fridays','Donate to arts causes'],W:['White, pink, pastels Fridays'],C:['Opal or White Sapphire in silver']},7:{pl:'Ketu',day:'Tuesday',col:'Smoke Grey',mt:'Om Ketave Namaha — 108x Tuesdays',L:['20 min silent meditation daily','Study astrology or ancient texts','One day per week fully in nature'],D:['Sesame, mixed items Tuesdays','Serve animals at shelters'],W:['Grey or mixed Tuesdays'],C:["Cat's Eye or Tiger's Eye in silver"]},8:{pl:'Saturn',day:'Saturday',col:'Black/Navy',mt:'Om Shanaye Namaha — 108x Saturdays',L:['Wake at exact same time every day','One act of service to poor/elderly weekly','Light mustard oil lamp Saturday evenings'],D:['Black sesame, iron, oil Saturdays','Feed the poor; donate blankets'],W:['Black or dark navy Saturdays; iron ring'],C:['Amethyst or Blue Sapphire (consult first)']},9:{pl:'Mars',day:'Tuesday',col:'Red/Coral',mt:'Om Mangalaya Namaha — 108x Tuesdays',L:['Vigorous exercise 3 days/week','Channel anger into constructive projects','Daily acts of courage: speak up'],D:['Red lentils, jaggery Tuesdays','Support athletes or military welfare'],W:['Red or coral Tuesdays; copper bracelet'],C:['Red Coral or Carnelian in gold']}};
 
@@ -406,10 +410,11 @@ function scL(s){return s>=80?'Excellent':s>=65?'Good':s>=45?'Acceptable':s>=25?'
 function pow(dr,co,pres){const a=[];for(let i=1;i<=9;i++)if(score(i,dr,co,pres)>=65)a.push(i);return a.length?a:[1,5,8];}
 function detectConflicts(pres,dr,co){const act=new Set([...pres,dr,co]);return Object.values(CONFLICTS).filter(c=>c.nums.every(n=>act.has(n)));}
 
+function ageOf(d){const[y,m,day]=d.split('-').map(Number),n=new Date();return n.getFullYear()-y-((n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<day))?1:0);}
 function calcCycles(rawDob,dr){
   const p=rawDob.split('-');const m=parseInt(p[1]),yr=parseInt(p[0]);
   const c1=red(m);const c2=dr;const c3=red(yr);
-  const age=new Date().getFullYear()-yr;
+  const age=ageOf(rawDob);
   const current=age<27?1:age<54?2:3;
   return[
     {n:c1,planet:CYCLE_MN[c1]||{n:'Cycle 1',d:''},range:'Birth — age 27',active:current===1,done:current>1},
@@ -510,6 +515,8 @@ function checkerCard(inp,type,dr,co,pres){
   </div>`;
 }
 
+function guessType(p){const c=p.replace(/[\s\-+()]/g,'');if(!/\d/.test(c))return'biz';if(/^[A-Za-z]{2}\d{1,2}[A-Za-z]{0,3}\d{4}$/.test(c))return'vehicle';if(/^\d{11,}$/.test(c)&&!/^\s*\+/.test(p))return'bank';if(/^\d{8,}$/.test(c))return'phone';return'flat';}
+
 function chToday(){const t=new Date();document.getElementById('chDob').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;}
 function runChecker(){
   const dob=document.getElementById('chDob').value,inp=document.getElementById('chInp').value.trim();
@@ -537,7 +544,7 @@ function runCompat(){
   const areas=[{area:'Personality (Driver vs Driver)',sc:drSc,note:drSc>=65?`Driver ${aDr} and ${bDr} naturally aligned.`:`Driver ${aDr} vs ${bDr} — core approaches differ; conscious effort needed.`},{area:'Life Path (Conductor vs Conductor)',sc:coSc,note:coSc>=65?`Life paths ${aCo} and ${bCo} move in compatible directions.`:`Life paths ${aCo} and ${bCo} pull differently — mutual respect essential.`},{area:'Cross match',sc:crossSc,note:crossSc>=65?'Your personality naturally supports their life purpose.':'Consciously support rather than compete with each other\'s goals.'}];
   let h=`<div class="cbig" style="background:${c.bg};border:2px solid ${c.bc};"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:${c.tc};margin-bottom:2px;">${rel.charAt(0).toUpperCase()+rel.slice(1)} · ${aN} + ${bN}</div><div style="font-size:42px;font-weight:700;color:${c.tc};line-height:1;">${overall}%</div><div style="font-size:13px;font-weight:700;color:${c.tc};margin-top:3px;">${label}</div></div>
   <div class="mar">${areas.map(ar=>{const ac=scC(ar.sc);return`<div class="ma" style="background:${ac.bg};border-color:${ac.bc};"><div class="masc" style="color:${ac.tc};">${ar.sc}%</div><div class="mal" style="color:${ac.tc};">${ar.area}</div></div>`;}).join('')}</div>
-  <div style="padding:9px 12px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;font-size:12px;color:#0E0902;line-height:1.7;margin-bottom:.6rem;"><strong style="font-weight:700;">${aN}:</strong> Driver ${aDr} (${(aDr+'').slice(0,1)}…) · Conductor ${aCo}<br><strong style="font-weight:700;">${bN}:</strong> Driver ${bDr} · Conductor ${bCo}</div>
+  <div style="padding:9px 12px;background:#F4EFE6;border:1.5px solid #C0A870;border-radius:7px;font-size:12px;color:#0E0902;line-height:1.7;margin-bottom:.6rem;"><strong style="font-weight:700;">${aN}:</strong> Driver ${aDr} · Conductor ${aCo}<br><strong style="font-weight:700;">${bN}:</strong> Driver ${bDr} · Conductor ${bCo}</div>
   <div class="ib">${areas.map(ar=>{const t=ar.sc>=65?'ia':'ic';return`<div class="ii ${t}"><div class="il ${t==='ia'?'ila':'ilc'}">${ar.area}</div><div class="it">${ar.note}</div></div>`;}).join('')}<div class="ii ii2"><div class="il ili">${rel.charAt(0).toUpperCase()+rel.slice(1)} guidance</div><div class="it">${relTips[rel]||relTips.romantic}</div></div><div class="ii is"><div class="il ils">What to align on</div><div class="it">Shared lucky number: <strong style="font-weight:700;">${red(aDr+bDr)}</strong>. Best shared days: <strong style="font-weight:700;">${DAYS.filter(d=>[aDr,bDr].includes(d.num)).map(d=>d.n+'day').join(', ')||'Wednesday & Friday'}</strong>.</div></div></div>`;
   document.getElementById('cRes').innerHTML=h;
 }
@@ -552,7 +559,7 @@ Power numbers: ${pw.join(', ')}`;
   navigator.clipboard.writeText(text).then(()=>{const t=document.getElementById('copyToast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}).catch(()=>alert(text));
 }
 
-function clearRForm(){['rN','rD','rPl','rT','rF','rNms','rAN','rAT'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('rSig').innerText='Signature…';S.G='';S.SUNRISE='no';}
+function clearRForm(){['rN','rD','rPl','rT','rF','rNms','rAN','rAT'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('rSig').innerText='Signature…';S.G='';S.SUNRISE='no';document.querySelectorAll('#sgG .sb,#sgSun .sb').forEach(b=>b.classList.remove('on'));document.querySelector('#sgSun .sb').classList.add('on');}
 function editReport(){document.getElementById('rOut').style.display='none';document.getElementById('rForm').style.display='block';}
 
 function genReport(){
@@ -574,7 +581,7 @@ function genReport(){
   const pmonth=calcPM(dob);
   const pday=calcPD(dob);
 
-  const kuaN=S.G?calcKua(rawDob,S.G):null;
+  const kuaN=S.G?calcKua(dob,S.G):null;
   const pres=[],miss=[];for(let i=1;i<=9;i++){if(cnts[i]>0)pres.push(i);else miss.push(i);}
 
   /* Driver/Conductor as "suppliers" of missing numbers */
@@ -585,7 +592,7 @@ function genReport(){
   const conflicts=detectConflicts(pres,dr,co);
   const journey=JOURNEY[`${dr}-${co}`]||{t:'Balanced Journey',s:'moderate',d:'Standard combination — balanced opportunities for growth.'};
   const jstatus=JOURNEY_S[journey.s]||JOURNEY_S.moderate;
-  const cycles=calcCycles(rawDob,dr);
+  const cycles=calcCycles(dob,dr);
   const pylucky=PY_LUCKY[pyear]||PY_LUCKY[1];
 
   /* TODAY'S TIP */
@@ -609,7 +616,7 @@ function genReport(){
     <div class="journey-pill ${jstatus.cls}">${jstatus.label} — ${journey.t}</div>
     <div style="font-size:12px;color:#0E0902;line-height:1.65;margin-top:5px;">${journey.d}</div>
     <div class="brow" style="margin-top:.9rem;">
-      <button class="btn bc2" onclick="copySummary('${name}',${dr},${co},${pyear},${pmonth},${pday},[${pres}],[${miss}],[${pw}])">Copy Summary</button>
+      <button class="btn bc2" onclick="copySummary(${JSON.stringify(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;')},${dr},${co},${pyear},${pmonth},${pday},[${pres}],[${miss}],[${pw}])">Copy Summary</button>
     </div>
   </div>
 
@@ -675,13 +682,13 @@ function genReport(){
 
   if(preNums.trim()){
     const parts=preNums.split(',').map(s=>s.trim()).filter(Boolean);
-    html+=`<div class="rc"><div class="rtag">✦ Your Submitted Numbers</div><div class="rh">Instant Analysis</div>${parts.map(p=>{const hasL=/[A-Za-z]/.test(p.replace(/\s/g,''));const tp=hasL&&!/\d/.test(p)?'biz':S.CT||'phone';return checkerCard(p,tp,dr,co,pres);}).join('<div style="height:6px;"></div>')}</div>`;
+    html+=`<div class="rc"><div class="rtag">✦ Your Submitted Numbers</div><div class="rh">Instant Analysis</div>${parts.map(p=>{const tp=guessType(p);return checkerCard(p,tp,dr,co,pres);}).join('<div style="height:6px;"></div>')}</div>`;
   }
 
   html+=`<div class="rc"><div class="rtag">✦ 7-Day Decision Guide</div><div class="rh">Tap Any Day for Best Actions</div><div style="font-size:12px;color:#2A1A08;margin-bottom:.5rem;line-height:1.6;">All 7 days shown. Tap to expand. Today marked. Filled dot = favorable for your chart.</div><div id="days7-wrap"></div></div>`;
   html+=`<div class="rc"><div class="rtag">✦ Life Decision Compass</div><div class="rh">Prescriptive Choices — Do This, Not That</div>${choiceGuides(dr,co,pres)}</div>`;
 
-  const curAge=new Date().getFullYear()-parseInt(rawDob.split('-')[0]);
+  const curAge=ageOf(rawDob);
   html+=`<div class="rc"><div class="rtag">✦ Life Timeline — Three Cycles</div><div class="rh">Where You Are in Your Journey</div>
     <div style="font-size:12px;color:#2A1A08;margin-bottom:.9rem;line-height:1.65;">Your life unfolds in three 27-year cycles. You are currently <strong style="font-weight:700;">age ${curAge}</strong>.</div>
     <div class="timeline">${cycles.map(cy=>{const isCur=cy.active;return`<div class="tl-cycle ${isCur?'tl-active':cy.done?'tl-done':'tl-future'}"><div class="tl-bar"></div><div class="tl-content"><div class="tl-year">${cy.range}${isCur?' · Current cycle':''}</div><div class="tl-title" style="color:${isCur?'#1A1208':'#5A4228'};">Cycle ${cycles.indexOf(cy)+1} — Number ${cy.n} · ${(cy.planet||{}).n||''}</div><div class="tl-desc" style="color:${isCur?'#0E0902':'#7A6848'}">${(cy.planet||{}).d||''} ${isCur?'<br><strong style="font-weight:700;">You are in this cycle now.</strong> These themes are your primary curriculum.':cy.done?'This cycle is complete — its lessons are integrated into who you are.':'This cycle begins later in life. Its themes will emerge when the time arrives.'}</div></div></div>`;}).join('')}</div>
@@ -696,7 +703,7 @@ function genReport(){
     <div class="ii ii2"><div class="il ili">Career timing</div><div class="it">Year 1 — launch. Year 5 — major pivots. Year 8 — peak recognition and gains. Year 9 — complete and transition.</div></div>
   </div></div>`;
 
-  if(kuaN){const kuaYr=kuaYear(rawDob);const origYr=parseInt(rawDob.split('-')[0]);const corrected=kuaYr!==origYr;html+=`<div class="rc"><div class="rtag">✦ Kua ${kuaN} · Feng Shui Directions</div><div class="rh">${(KUA_D[kuaN]||{}).g||'West'} Group · ${(KUA_D[kuaN]||{}).el||'Earth'} Element</div>${corrected?`<div style="font-size:10px;color:#7A5C20;font-weight:600;background:#FEF5E8;border:1px solid #C0A060;border-radius:5px;padding:4px 9px;margin-bottom:8px;display:inline-block;">Solar Year corrected: using ${kuaYr} instead of ${origYr}</div>`:''}${buildKua(kuaN)}</div>`;}
+  if(kuaN){const kuaYr=kuaYear(dob);const origYr=parseInt(dob.split('-')[0]);const corrected=kuaYr!==origYr;html+=`<div class="rc"><div class="rtag">✦ Kua ${kuaN} · Feng Shui Directions</div><div class="rh">${(KUA_D[kuaN]||{}).g||'West'} Group · ${(KUA_D[kuaN]||{}).el||'Earth'} Element</div>${corrected?`<div style="font-size:10px;color:#7A5C20;font-weight:600;background:#FEF5E8;border:1px solid #C0A060;border-radius:5px;padding:4px 9px;margin-bottom:8px;display:inline-block;">Solar Year corrected: using ${kuaYr} instead of ${origYr}</div>`:''}${buildKua(kuaN)}</div>`;}
 
   const planes=[{n:'Mind (4·9·2)',nums:[4,9,2]},{n:'Soul (3·5·7)',nums:[3,5,7]},{n:'Physical (8·1·6)',nums:[8,1,6]},{n:'Action (4·3·8)',nums:[4,3,8]},{n:'Will (9·5·1)',nums:[9,5,1]},{n:'Result (2·7·6)',nums:[2,7,6]}];
   const slMap={strong:'pss',moderate:'psm',developing:'psd',absent:'psa'};
@@ -747,49 +754,11 @@ function closeExp(){document.getElementById('expOverlay').classList.remove('show
 function doPrint(){closeExp();setTimeout(()=>window.print(),100);}
 function doImgExport(){
   const status=document.getElementById('expStatus');status.textContent='Rendering image…';
-  setTimeout(()=>{
-    try{
-      const report=document.getElementById('rOut');if(!report){status.textContent='No report found.';return;}
-      const W=700,scale=2;const cards=Array.from(report.querySelectorAll('.rc'));
-      let totalH=60;cards.forEach(()=>{totalH+=260;});
-      const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=totalH*scale;
-      const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
-      ctx.fillStyle='#F4EFE6';ctx.fillRect(0,0,W,totalH);
-      let y=20;
-      cards.forEach(card=>{
-        const lines=[];const seen=new Set();
-        function walk(n){if(n.nodeType===3){const t=n.textContent.replace(/\s+/g,' ').trim();if(t&&!seen.has(t)&&t.length>1){seen.add(t);lines.push({t,tag:n.parentElement?.className||'',el:n.parentElement?.tagName||'DIV'});}}else if(n.nodeType===1){const tn=n.tagName;if(['SCRIPT','STYLE','BUTTON'].includes(tn))return;Array.from(n.childNodes).forEach(walk);}}
-        walk(card);
-        let ey=y+14;const maxW=W-64;
-        lines.forEach(l=>{const isTag=l.tag?.includes('rtag');const isH=l.tag?.includes('rh')&&!l.tag?.includes('rh2');
-          ctx.font=isTag?`700 9px Inter,sans-serif`:isH?`700 14px Inter,sans-serif`:`400 11px Inter,sans-serif`;
-          ctx.fillStyle=isTag?'#7A5C20':isH?'#0E0902':'#2A1A08';
-          const words=l.t.split(' ');let ln='';
-          words.forEach(w=>{const test=ln+(ln?' ':'')+w;if(ctx.measureText(test).width>maxW&&ln){ctx.fillText(ln,36,ey);ey+=isH?17:13;ln=w;}else ln=test;});
-          if(ln){ctx.fillText(ln,36,ey);ey+=isH?18:14;}
-        });
-        ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#1A1208';ctx.lineWidth=1.5;
-        const ch=Math.max(ey-y+10,40);
-        ctx.beginPath();
-        if(ctx.roundRect){ctx.roundRect(20,y,W-40,ch,6);}else{ctx.rect(20,y,W-40,ch);}
-        ctx.fill();ctx.stroke();
-        ey=y+14;
-        lines.forEach(l=>{const isTag=l.tag?.includes('rtag');const isH=l.tag?.includes('rh')&&!l.tag?.includes('rh2');
-          ctx.font=isTag?`700 9px Inter,sans-serif`:isH?`700 14px Inter,sans-serif`:`400 11px Inter,sans-serif`;
-          ctx.fillStyle=isTag?'#7A5C20':isH?'#0E0902':'#2A1A08';
-          const words=l.t.split(' ');let ln='';
-          words.forEach(w=>{const test=ln+(ln?' ':'')+w;if(ctx.measureText(test).width>maxW&&ln){ctx.fillText(ln,36,ey);ey+=isH?17:13;ln=w;}else ln=test;});
-          if(ln){ctx.fillText(ln,36,ey);ey+=isH?18:14;}
-        });
-        y=ey+20;
-      });
-      const finalH=y+20;
-      const out=document.createElement('canvas');out.width=W*scale;out.height=finalH*scale;
-      const ctx2=out.getContext('2d');ctx2.drawImage(canvas,0,0,W*scale,finalH*scale,0,0,W*scale,finalH*scale);
-      const url=out.toDataURL('image/png');
-      const a=document.createElement('a');a.href=url;a.download='numerology-report.png';document.body.appendChild(a);a.click();document.body.removeChild(a);
-      status.textContent='Downloaded. For full styled fidelity, use Save as PDF.';setTimeout(closeExp,2000);
-    }catch(e){status.textContent='PNG failed: '+e.message+'. Use PDF instead.';}
-  },120);
+  const run=()=>html2canvas(document.getElementById('rOut'),{scale:2,backgroundColor:'#F4EFE6',ignoreElements:el=>el.classList.contains('export-row')})
+    .then(cv=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='numerology-report.png';document.body.appendChild(a);a.click();a.remove();status.textContent='Downloaded.';setTimeout(closeExp,1500);})
+    .catch(e=>{status.textContent='PNG failed: '+e.message+'. Use PDF instead.';});
+  if(window.html2canvas)return run();
+  const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  sc.onload=run;sc.onerror=()=>{status.textContent='PNG needs internet. Use Save as PDF.';};document.head.appendChild(sc);
 }
 </script>
